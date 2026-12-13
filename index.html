@@ -4,27 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>ТРЕНИРОВКА</title>
+<title>Тренировка</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var _t=localStorage.getItem("workout_theme");if(_t)document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@700;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
 :root{
-  --bg:#0A0A0A;--s1:#111113;--s2:#171719;--s3:#1C1C20;
-  --b1:#222226;--b2:#2A2A2F;
-  --text:#FFFFFF;--sub:#5A5A65;--sub2:#888895;
-  --mon:#39FF7A;--wed:#00D4FF;--fri:#FF6200;--gold:#C8FF00;
+  --bg:#E9EBEF;--s1:#FFFFFF;--s2:#F3F4F7;--s3:#E4E7ED;
+  --b1:#D9DDE4;--b2:#C3C9D3;--ink:#101114;--sh:3px 3px 0 var(--ink);
+  --text:#101114;--sub:#7A8190;--sub2:#555C6A;--body:#383D49;--faint:#B7BDC8;
+  --mon:#F2480A;--wed:#2F5BFF;--fri:#008F5D;--gold:#101114;--bad:#D62839;
+  --on:#FFFFFF;--btn:#101114;--onbtn:#FFFFFF;--cta:#101114;
+  --fd:'Onest','Segoe UI',system-ui,sans-serif;--fb:'Onest','Segoe UI',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;
+  --fh:'Unbounded','Onest','Segoe UI',system-ui,sans-serif;
   --c:var(--mon);
   --dayc:var(--mon);
   --safe-top:env(safe-area-inset-top,0px);
   --safe-bot:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0F1012;--s1:#17181B;--s2:#1D1F23;--s3:#25272C;
+  --b1:#2A2D33;--b2:#383C44;--ink:#7C8390;--sh:none;
+  --text:#F2F3F5;--sub:#7F8694;--sub2:#A3AAB8;--body:#B8BECA;--faint:#4A4F5A;
+  --mon:#FF7A45;--wed:#6C93FF;--fri:#34D399;--gold:#ECEEF2;--bad:#FF6B6B;
+  --on:#0F1012;--btn:#ECEEF2;--onbtn:#0F1012;--cta:#ECEEF2;
+  color-scheme:dark;
 }
 html,body{height:100%;overscroll-behavior:none}
 body{
   background:var(--bg);color:var(--text);
-  font-family:'Barlow',sans-serif;
+  font-family:var(--fb);
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
   padding-bottom:calc(80px + var(--safe-bot));
@@ -34,26 +48,26 @@ body{
 /* ─── TOPBAR ─── */
 .topbar{
   position:sticky;top:0;z-index:80;
-  background:rgba(10,10,10,0.97);
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   border-bottom:1px solid var(--b1);
   padding:0 16px;
   padding-top:max(0px, calc(var(--safe-top) - 8px));
 }
 .topbar-inner{display:flex;align-items:center;gap:12px;height:50px}
-.logo{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;color:var(--text);text-transform:uppercase;flex-shrink:0}
+.logo{font-family:var(--fd);font-size:20px;font-weight:900;letter-spacing:2px;color:var(--text);text-transform:uppercase;flex-shrink:0}
 .logo em{font-style:normal;color:var(--dayc)}
 .pw{flex:1}
 .pb{height:3px;background:var(--b2);border-radius:100px;overflow:hidden}
 .pf{height:100%;border-radius:100px;transition:width .4s ease;background:var(--dayc);box-shadow:0 0 8px var(--dayc)}
-.pl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sub2);margin-top:3px;text-align:right}
+.pl{font-family:var(--fm);font-size:10px;color:var(--sub2);margin-top:3px;text-align:right}
 
 /* TABS */
 .dtabs{display:flex;padding:8px 12px 0;gap:6px}
 .dtab{
   flex:1;padding:10px 4px 12px;
   background:transparent;border:none;
-  font-family:'Barlow Condensed',sans-serif;
+  font-family:var(--fd);
   font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
   color:var(--sub);cursor:pointer;
   position:relative;transition:color .2s;
@@ -70,12 +84,12 @@ body{
 
 /* HERO */
 .hero{padding:14px 16px 8px;display:flex;align-items:flex-end;gap:12px}
-.hs-d{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,10vw,52px);font-weight:900;line-height:.88;letter-spacing:1px;color:var(--text);text-transform:uppercase}
+.hs-d{font-family:var(--fd);font-size:clamp(38px,10vw,52px);font-weight:900;line-height:.88;letter-spacing:1px;color:var(--text);text-transform:uppercase}
 .hs-d em{font-style:normal}
 .hs-m{padding-bottom:3px}
 .hs-f{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sub2);margin-bottom:5px}
 .hs-chips{display:flex;gap:5px;flex-wrap:wrap}
-.hchip{background:var(--s2);border:1px solid var(--b2);border-radius:5px;padding:3px 9px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sub2)}
+.hchip{background:var(--s2);border:1px solid var(--b2);border-radius:5px;padding:3px 9px;font-family:var(--fm);font-size:10px;color:var(--sub2)}
 
 /* WARMUP */
 .wu{background:var(--s1);border:1px solid var(--b1);border-radius:14px;margin:0 12px 8px;overflow:hidden;transition:border-color .2s}
@@ -83,7 +97,7 @@ body{
 .wu-hd{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;min-height:56px}
 .wu-ico{width:36px;height:36px;border-radius:9px;background:color-mix(in srgb,var(--c) 12%,transparent);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .wu-info{flex:1}
-.wu-tit{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
+.wu-tit{font-family:var(--fd);font-size:17px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
 .wu-sub{font-size:12px;color:var(--sub);margin-top:1px;font-weight:600}
 .wu-arr{font-size:16px;color:var(--sub);transition:transform .25s;flex-shrink:0}
 .wu.open .wu-arr{transform:rotate(180deg)}
@@ -92,8 +106,8 @@ body{
 .wu-inner{padding:0 14px 16px;border-top:1px solid var(--b1);padding-top:14px}
 .wustep{display:flex;gap:9px;align-items:flex-start;margin-bottom:10px}
 .wustep:last-of-type{margin-bottom:12px}
-.wun{width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);color:var(--c);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.wut{font-size:13.5px;color:#9090A8;line-height:1.65}
+.wun{width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);color:var(--c);font-family:var(--fm);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.wut{font-size:13.5px;color:var(--body);line-height:1.65}
 .wut b{color:var(--text);font-weight:600}
 .wunote{background:color-mix(in srgb,var(--c) 7%,transparent);border:1px solid color-mix(in srgb,var(--c) 18%,transparent);border-radius:10px;padding:10px 13px;font-size:12px;color:var(--sub2);line-height:1.6}
 .wunote b{color:var(--text)}
@@ -103,12 +117,12 @@ body{
 .excard{background:var(--s1);border:1px solid var(--b1);border-radius:14px;overflow:hidden;transition:border-color .2s,opacity .3s}
 .excard.done{opacity:.45;border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
 .exhd{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;cursor:pointer;min-height:64px}
-.exnum{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--sub);min-width:22px;flex-shrink:0}
+.exnum{font-family:var(--fd);font-size:12px;font-weight:700;letter-spacing:1px;color:var(--sub);min-width:22px;flex-shrink:0}
 .excard.done .exnum{color:var(--gold)}
 .exmain{flex:1}
-.extit{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;letter-spacing:.5px;color:var(--text);line-height:1.15;text-transform:uppercase}
+.extit{font-family:var(--fd);font-size:19px;font-weight:800;letter-spacing:.5px;color:var(--text);line-height:1.15;text-transform:uppercase}
 .exmus{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);margin-top:2px}
-.exbadge{background:rgba(200,255,0,.12);color:var(--gold);border-radius:6px;padding:3px 10px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;display:none;flex-shrink:0}
+.exbadge{background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);border-radius:6px;padding:3px 10px;font-family:var(--fd);font-size:12px;font-weight:700;letter-spacing:1px;display:none;flex-shrink:0}
 .excard.done .exbadge{display:block}
 .exarr{font-size:16px;color:var(--sub);transition:transform .25s;flex-shrink:0}
 .excard.open .exarr{transform:rotate(180deg)}
@@ -117,7 +131,7 @@ body{
 .exstats{display:flex;border-top:1px solid var(--b1);border-bottom:1px solid var(--b1)}
 .exstat{flex:1;padding:10px 8px;text-align:center;border-right:1px solid var(--b1)}
 .exstat:last-child{border-right:none}
-.sv{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--text);line-height:1}
+.sv{font-family:var(--fd);font-size:22px;font-weight:800;color:var(--text);line-height:1}
 .sk{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin-top:3px}
 
 /* SET TRACKER */
@@ -135,7 +149,7 @@ body{
 }
 .stdot:active{transform:scale(.88)}
 .stdot.ok{background:color-mix(in srgb,var(--dayc) 15%,transparent);border-color:var(--dayc)}
-.dotn{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--sub2);line-height:1}
+.dotn{font-family:var(--fd);font-size:22px;font-weight:900;color:var(--sub2);line-height:1}
 .stdot.ok .dotn{color:var(--dayc)}
 .dotl{font-size:8px;font-weight:700;color:var(--sub);letter-spacing:1px;text-transform:uppercase}
 .stdot.ok .dotl{color:var(--dayc);opacity:.7}
@@ -148,26 +162,26 @@ body{
 .exinn{padding:16px 14px 16px;border-top:1px solid var(--b1)}
 .blk{margin-bottom:16px}
 .blk:last-child{margin-bottom:0}
-.blbl{font-size:9.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dayc);margin-bottom:9px;display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace}
+.blbl{font-size:9.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dayc);margin-bottom:9px;display:flex;align-items:center;gap:8px;font-family:var(--fm)}
 .blbl::after{content:'';flex:1;height:1px;background:color-mix(in srgb,var(--dayc) 18%,transparent)}
 .steps{list-style:none;display:flex;flex-direction:column;gap:9px}
-.steps li{display:flex;gap:9px;font-size:14px;color:#9090A8;line-height:1.7}
-.sd{width:21px;height:21px;border-radius:50%;flex-shrink:0;margin-top:2px;background:color-mix(in srgb,var(--dayc) 10%,transparent);border:1px solid color-mix(in srgb,var(--dayc) 25%,transparent);color:var(--dayc);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace}
+.steps li{display:flex;gap:9px;font-size:14px;color:var(--body);line-height:1.7}
+.sd{width:21px;height:21px;border-radius:50%;flex-shrink:0;margin-top:2px;background:color-mix(in srgb,var(--dayc) 10%,transparent);border:1px solid color-mix(in srgb,var(--dayc) 25%,transparent);color:var(--dayc);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:var(--fm)}
 .steps li b{color:var(--text);font-weight:600}
 .tips{list-style:none;display:flex;flex-direction:column;gap:8px}
-.tips li{display:flex;gap:8px;font-size:14px;color:#9090A8;line-height:1.7}
-.tb{background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--gold);border-radius:4px;font-size:9px;font-weight:800;padding:2px 7px;flex-shrink:0;margin-top:3px;letter-spacing:.5px;font-family:'JetBrains Mono',monospace}
+.tips li{display:flex;gap:8px;font-size:14px;color:var(--body);line-height:1.7}
+.tb{background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--gold);border-radius:4px;font-size:9px;font-weight:800;padding:2px 7px;flex-shrink:0;margin-top:3px;letter-spacing:.5px;font-family:var(--fm)}
 .errs{list-style:none;display:flex;flex-direction:column;gap:8px}
-.errs li{display:flex;gap:8px;font-size:14px;color:#9090A8;line-height:1.7}
-.eb{background:rgba(255,60,60,.1);color:#FF6060;border-radius:4px;font-size:9px;font-weight:800;padding:2px 7px;flex-shrink:0;margin-top:3px;letter-spacing:.5px;font-family:'JetBrains Mono',monospace}
-.pp{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--gold) 6%,transparent);border:1px solid color-mix(in srgb,var(--gold) 18%,transparent);border-radius:10px;padding:12px 13px;font-size:14px;color:#9090A8;line-height:1.7}
+.errs li{display:flex;gap:8px;font-size:14px;color:var(--body);line-height:1.7}
+.eb{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);border-radius:4px;font-size:9px;font-weight:800;padding:2px 7px;flex-shrink:0;margin-top:3px;letter-spacing:.5px;font-family:var(--fm)}
+.pp{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--gold) 6%,transparent);border:1px solid color-mix(in srgb,var(--gold) 18%,transparent);border-radius:10px;padding:12px 13px;font-size:14px;color:var(--body);line-height:1.7}
 .pp::before{content:'↑';font-weight:800;font-size:16px;color:var(--gold);flex-shrink:0;margin-top:1px}
 .pp b{color:var(--text)}
 
 /* FIN BANNER */
-.finbanner{margin:10px 12px 0;background:rgba(200,255,0,.07);border:1.5px solid rgba(200,255,0,.25);border-radius:14px;padding:16px;text-align:center;display:none}
+.finbanner{margin:10px 12px 0;background:color-mix(in srgb,var(--gold) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--gold) 28%,transparent);border-radius:14px;padding:16px;text-align:center;display:none}
 .finbanner.show{display:block}
-.fbt{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.fbt{font-family:var(--fd);font-size:24px;font-weight:900;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
 .fbs{font-size:13px;color:var(--sub2);margin-top:4px}
 
 /* TIMER SHEET */
@@ -185,50 +199,50 @@ body{
 }
 .tsh.show{transform:translateY(0)}
 .thandle{width:40px;height:4px;background:var(--b2);border-radius:100px;margin:14px auto 18px}
-.ttype{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:4px;color:var(--sub2)}
-.tex{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:16px;padding:0 10px;line-height:1.3;color:var(--text)}
+.ttype{font-family:var(--fm);font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:4px;color:var(--sub2)}
+.tex{font-family:var(--fd);font-size:16px;font-weight:800;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:16px;padding:0 10px;line-height:1.3;color:var(--text)}
 .rw{position:relative;width:180px;height:180px;margin:0 auto 20px}
 .rw svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .rbg{fill:none;stroke:var(--b2);stroke-width:8}
 .rfill{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
 .ri{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.rnum{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:900;color:var(--text);line-height:1;letter-spacing:-1px}
+.rnum{font-family:var(--fd);font-size:56px;font-weight:900;color:var(--text);line-height:1;letter-spacing:-1px}
 .rlbl{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sub2);margin-top:4px}
 .tbtns{display:flex;gap:10px}
-.tbskip{flex:1;padding:16px;border-radius:14px;border:none;background:var(--s3);color:var(--sub2);font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;min-height:54px}
+.tbskip{flex:1;padding:16px;border-radius:14px;border:none;background:var(--s3);color:var(--sub2);font-family:var(--fd);font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;min-height:54px}
 .tbskip:active{opacity:.7}
-.tbmain{flex:2;padding:16px;border-radius:14px;border:none;color:#000;font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;min-height:54px}
+.tbmain{flex:2;padding:16px;border-radius:14px;border:none;color:var(--on);font-family:var(--fd);font-size:19px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;min-height:54px}
 .tbmain:active{opacity:.8}
-.tdone{text-align:center;padding:10px 0 0;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;color:var(--gold);display:none}
+.tdone{text-align:center;padding:10px 0 0;font-family:var(--fd);font-size:16px;font-weight:700;letter-spacing:1px;color:var(--gold);display:none}
 .tdone.show{display:block}
 
 /* WORKOUT COMPLETE */
-.wcov{position:fixed;inset:0;z-index:200;background:rgba(5,5,5,.97);display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px;text-align:center}
+.wcov{position:fixed;inset:0;z-index:200;background:color-mix(in srgb,var(--bg) 97%,transparent);display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px;text-align:center}
 .wcov.show{display:flex}
 .wcem{font-size:60px;margin-bottom:14px;animation:pulse 1.5s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.wct{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;letter-spacing:3px;color:var(--gold);text-transform:uppercase;line-height:1}
+.wct{font-family:var(--fd);font-size:42px;font-weight:900;letter-spacing:3px;color:var(--gold);text-transform:uppercase;line-height:1}
 .wcs{font-size:14px;color:var(--sub2);margin-top:10px;line-height:1.7;max-width:280px}
 .wcstats{display:flex;gap:12px;margin-top:20px}
 .wcst{background:var(--s2);border:1px solid var(--b2);border-radius:12px;padding:14px 20px}
-.wcsv{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;color:var(--text)}
+.wcsv{font-family:var(--fd);font-size:30px;font-weight:900;color:var(--text)}
 .wcsk{font-size:10px;color:var(--sub);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
-.wcbtn{margin-top:24px;padding:16px 36px;border-radius:14px;border:none;background:var(--gold);color:#000;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;min-height:54px}
+.wcbtn{margin-top:24px;padding:16px 36px;border-radius:14px;border:none;background:var(--gold);color:var(--on);font-family:var(--fd);font-size:20px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;min-height:54px}
 
 /* CONFIRM DIALOG */
 .confov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;padding-bottom:calc(20px + var(--safe-bot))}
 .confov.show{display:flex}
-.confbox{background:#1C1C20;border-radius:18px;padding:20px;width:calc(100% - 32px);max-width:400px;text-align:center}
-.conft{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:1px;color:var(--text);text-transform:uppercase;margin-bottom:6px}
+.confbox{background:var(--s3);border-radius:18px;padding:20px;width:calc(100% - 32px);max-width:400px;text-align:center}
+.conft{font-family:var(--fd);font-size:20px;font-weight:800;letter-spacing:1px;color:var(--text);text-transform:uppercase;margin-bottom:6px}
 .confs{font-size:13px;color:var(--sub2);margin-bottom:18px;line-height:1.5}
 .confbtns{display:flex;gap:8px}
-.confno{flex:1;padding:15px;border-radius:12px;border:none;background:var(--s3);color:var(--sub2);font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;min-height:52px}
-.confyes{flex:2;padding:15px;border-radius:12px;border:none;background:linear-gradient(135deg,#FF6200,#FF9000);color:#000;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;min-height:52px}
+.confno{flex:1;padding:15px;border-radius:12px;border:none;background:var(--s3);color:var(--sub2);font-family:var(--fd);font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;min-height:52px}
+.confyes{flex:2;padding:15px;border-radius:12px;border:none;background:var(--cta);color:var(--on);font-family:var(--fd);font-size:18px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;min-height:52px}
 .confno:active,.confyes:active{opacity:.8}
 
 /* INFO */
 .infsec{padding:20px 12px 0}
-.sect{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text);margin-bottom:10px;padding-left:2px}
+.sect{font-family:var(--fd);font-size:20px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text);margin-bottom:10px;padding-left:2px}
 .sect em{color:var(--dayc);font-style:normal}
 .rg{display:grid;gap:6px}
 .rrow{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;min-height:56px}
@@ -236,36 +250,36 @@ body{
 .rt{flex:1}
 .rtn{font-size:14px;font-weight:700;color:var(--text)}
 .rtd{font-size:11px;color:var(--sub);margin-top:1px}
-.rtv{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--dayc);flex-shrink:0}
+.rtv{font-family:var(--fm);font-size:14px;font-weight:700;color:var(--dayc);flex-shrink:0}
 .pg{display:grid;gap:6px;margin-top:10px}
 .prow{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:13px 14px;display:flex;gap:10px;align-items:flex-start}
-.prn{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--b2);line-height:1;flex-shrink:0;min-width:24px}
+.prn{font-family:var(--fd);font-size:28px;font-weight:900;color:var(--b2);line-height:1;flex-shrink:0;min-width:24px}
 .prt{font-size:13.5px;color:var(--sub2);line-height:1.65}
 .prt b{color:var(--text)}
 .foot{text-align:center;padding:20px 16px 10px;color:var(--sub);font-size:12px;line-height:2}
-.foot b{color:#3A3A45}
+.foot b{color:var(--faint)}
 
 /* RESET */
 .resetw{padding:16px 12px 0}
 .resetbtn{
   width:100%;padding:18px;border-radius:16px;border:none;
-  background:linear-gradient(135deg,#FF6200,#FF9000);
-  color:#000;font-family:'Barlow Condensed',sans-serif;
+  background:var(--cta);
+  color:var(--on);font-family:var(--fd);
   font-size:20px;font-weight:900;letter-spacing:2px;text-transform:uppercase;
-  cursor:pointer;box-shadow:0 8px 28px rgba(255,98,0,.25);
+  cursor:pointer;box-shadow:0 8px 28px color-mix(in srgb,var(--mon) 25%,transparent);
   min-height:58px;
 }
 .resetbtn:active{opacity:.85;transform:scale(.98)}
-.resetnote{text-align:center;margin-top:7px;font-size:11px;color:#3A3A45;font-weight:600;letter-spacing:1px}
+.resetnote{text-align:center;margin-top:7px;font-size:11px;color:var(--faint);font-weight:600;letter-spacing:1px}
 
 .daypanel{display:none}
 .daypanel.active{display:block}
 
 .rb-icon{font-size:20px;flex-shrink:0}
 .rb-info{flex:1;text-align:left}
-.rb-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
+.rb-title{font-family:var(--fd);font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
 .rb-sub{font-size:11px;color:var(--sub2);margin-top:1px;font-weight:600}
-.rb-time{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--c);flex-shrink:0}
+.rb-time{font-family:var(--fm);font-size:14px;font-weight:700;color:var(--c);flex-shrink:0}
 .rest-btn{display:flex;align-items:center;gap:10px;border-radius:12px;padding:12px 14px;cursor:pointer;width:100%;border:1.5px solid;transition:all .15s}
 .rest-btn:active{opacity:.82;transform:scale(.98)}
 
@@ -279,9 +293,9 @@ body{padding-bottom:calc(110px + var(--safe-bot))}
 .tpill{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-bot));z-index:140;display:none;align-items:center;gap:12px;padding:10px 16px;min-height:58px;background:var(--s1);border:1.5px solid var(--dayc);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.65);cursor:pointer}
 .tpill.show{display:flex}
 .tp-info{flex:1;min-width:0}
-.tp-type{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--sub2);text-transform:uppercase}
-.tp-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
-.tp-time{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--dayc);line-height:1;flex-shrink:0}
+.tp-type{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:2px;color:var(--sub2);text-transform:uppercase}
+.tp-name{font-family:var(--fd);font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.tp-time{font-family:var(--fd);font-size:36px;font-weight:900;color:var(--dayc);line-height:1;flex-shrink:0}
 .tpill.done{border-color:var(--gold);animation:tpulse 1s ease-in-out infinite}
 .tpill.done .tp-time{color:var(--gold)}
 @keyframes tpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
@@ -292,15 +306,150 @@ body{padding-bottom:calc(110px + var(--safe-bot))}
 .blbl{font-size:10.5px}
 .hchip,.pl{font-size:11px}
 .sthint{font-size:12px}
+
+/* LOG v2 */
+.lg{margin-bottom:12px}
+.lglast{font-size:12px;font-weight:500;color:var(--sub2);line-height:1.5}
+.lgsug{font-size:13px;font-weight:700;margin-top:4px;line-height:1.45;color:var(--sub2)}
+.lgsug.up{color:var(--gold)}
+.lgsug.down{color:var(--fri)}
+.lgw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.lgl{font-size:12px;font-weight:600;color:var(--sub2)}
+.lgs{display:flex;align-items:center;gap:6px}
+.lgb{width:44px;height:44px;border-radius:12px;border:1px solid var(--b2);background:var(--s3);color:var(--text);font-size:22px;font-weight:700;cursor:pointer;line-height:1;padding:0}
+.lgb:active{transform:scale(.92)}
+.win{width:84px;height:44px;border-radius:12px;border:1px solid var(--b2);background:var(--s3);color:var(--text);text-align:center;font-family:var(--fm);font-size:20px;font-weight:700;outline:none;padding:0}
+.win:focus,.rin:focus,.note:focus{border-color:var(--dayc)}
+.stdots{align-items:flex-start}
+.stcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rin{width:60px;height:38px;border-radius:10px;border:1px solid var(--b2);background:var(--s3);color:var(--text);text-align:center;font-family:var(--fm);font-size:17px;font-weight:700;outline:none;-moz-appearance:textfield;padding:0}
+.rin::-webkit-outer-spin-button,.rin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rin::placeholder,.win::placeholder{color:var(--faint)}
+.note{width:100%;margin-top:10px;height:38px;border-radius:10px;border:1px solid var(--b1);background:transparent;color:var(--sub2);font-family:var(--fb);font-size:13px;padding:0 12px;outline:none}
+.note::placeholder{color:var(--faint)}
+.exbtn{margin-top:14px;background:var(--s3);color:var(--text);box-shadow:none;border:1px solid var(--b2)}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-bot));transform:translateX(-50%) translateY(20px);background:var(--s3);border:1px solid var(--b2);color:var(--text);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;z-index:400;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#exptxt{width:100%;height:200px;margin:12px 0;background:var(--s3);border:1px solid var(--b2);border-radius:12px;color:var(--text);font-size:13px;padding:10px;font-family:inherit}
+
+/* STYLE v4: плоские цвета, чёткие рамки */
+html,body{background:var(--bg)}
+body{font-family:var(--fb)}
+.topbar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:2px solid var(--ink)}
+.topbar-inner{gap:10px}
+.logo{font-family:var(--fh);font-size:15px;font-weight:900;letter-spacing:-.2px;text-transform:none;color:var(--text)}
+.logo em{color:var(--dayc)}
+.pb{height:12px;background:var(--s1);border:2px solid var(--ink);border-radius:6px}
+.pf{border-radius:0;box-shadow:none !important}
+.pl{font-family:var(--fm);font-size:11px;color:var(--sub2);margin-top:4px}
+.thbtn{width:38px;height:38px;border-radius:10px;border:2px solid var(--ink);background:var(--s1);color:var(--text);font-size:17px;cursor:pointer;flex-shrink:0;line-height:1;padding:0}
+.thbtn:active{transform:scale(.92)}
+.dtabs{padding:10px 12px;gap:8px}
+.dtab{padding:11px 0;border:2px solid var(--ink);border-radius:12px;background:var(--s1);font-family:var(--fh);font-size:14px;font-weight:900;letter-spacing:0;text-transform:none;color:var(--text)}
+.dtab::after{display:none}
+.dtab.active{background:var(--tc);color:var(--on);box-shadow:var(--sh)}
+.hero{padding:14px 14px 10px;display:block}
+.hs-d{font-family:var(--fh);font-size:clamp(24px,7.6vw,32px);font-weight:900;line-height:1.05;letter-spacing:-1px;color:var(--text);text-transform:none}
+.hs-d::after{content:'';display:block;width:56px;height:6px;background:var(--c);border-radius:3px;margin-top:10px}
+.hs-m{padding:12px 0 0}
+.hs-f{font-size:13px;font-weight:600;color:var(--sub2);letter-spacing:0;text-transform:none;margin-bottom:8px}
+.hchip{background:var(--s1);border:2px solid var(--ink);border-radius:8px;padding:3px 9px;font-family:var(--fm);font-size:11px;font-weight:700;color:var(--text)}
+.wu{background:var(--s1);border:2px dashed var(--ink);border-radius:16px}
+.wu.open{border-style:solid;border-color:var(--ink)}
+.wu-ico{border-radius:10px;background:var(--c)}
+.wu-tit{font-family:var(--fh);font-size:14px;font-weight:800;color:var(--text);text-transform:none;letter-spacing:0}
+.wu-sub{color:var(--sub2);font-weight:500}
+.wu-inner{border-top:2px solid var(--b1)}
+.wun{width:24px;height:24px;border-radius:8px;background:var(--s3);border:2px solid var(--ink);color:var(--text);font-family:var(--fm);font-size:11px;font-weight:800}
+.wustep{cursor:pointer;-webkit-user-select:none;user-select:none}
+.wustep.done .wut{opacity:.4}
+.wustep.done .wun{background:var(--c);border-color:var(--ink);color:var(--on)}
+.wunote{background:var(--s2);border:2px solid var(--b2);border-radius:10px}
+.excard{background:var(--s1);border:2px solid var(--ink);border-radius:18px;box-shadow:var(--sh)}
+.excard.done{opacity:.6;box-shadow:none;border-color:var(--ink)}
+.exhd{padding:14px;gap:12px}
+.exnum{width:32px;height:32px;min-width:32px;border-radius:9px;background:var(--c);color:var(--on);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:13px;font-weight:800;letter-spacing:0}
+.excard.done .exnum{background:var(--ink);color:var(--bg)}
+.extit{font-size:17px;font-weight:800;letter-spacing:-.2px;text-transform:none;line-height:1.2}
+.exmus{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--sub2)}
+.exbadge{background:var(--ink);color:var(--bg);border-radius:6px;font-family:var(--fm);font-size:10px;font-weight:800;letter-spacing:.5px}
+.exstats{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--s2)}
+.exstat{border-right:2px solid var(--ink)}
+.exstat:last-child{border-right:none}
+.sv{font-family:var(--fm);font-size:18px;font-weight:800;color:var(--text)}
+.sk{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--sub2)}
+.stdot{border:2px solid var(--ink);background:var(--s2);border-radius:14px}
+.stdot.ok{background:var(--dayc);border-color:var(--ink)}
+.dotn{font-family:var(--fm);font-size:20px;font-weight:800;color:var(--text)}
+.stdot.ok .dotn,.stdot.ok .dotl,.stdot.ok .dotchk{color:var(--on);opacity:1}
+.lglast{color:var(--sub2)}
+.lgsug{font-weight:700;color:var(--text)}
+.lgsug.up{display:inline-block;background:var(--dayc);color:var(--on);padding:4px 10px;border-radius:8px}
+.lgsug.down{display:inline-block;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:8px}
+.lgl{color:var(--text)}
+.lgb,.win,.rin{border:2px solid var(--ink);background:var(--s1);color:var(--text)}
+.lgb{border-radius:12px}
+.note{border:2px dashed var(--b2);background:transparent;color:var(--text)}
+.exinn{border-top:2px solid var(--ink)}
+.blbl{font-family:var(--fm);letter-spacing:1.5px;color:var(--text)}
+.blbl::after{background:var(--b2);height:2px}
+.steps li,.tips li,.errs li{color:var(--body)}
+.sd{border-radius:7px;background:var(--dayc);border:none;color:var(--on)}
+.tb{border-radius:5px;background:var(--ink);color:var(--bg)}
+.eb{border-radius:5px;background:var(--bad);color:#fff}
+.pp{background:var(--s2);border:2px solid var(--ink);border-radius:12px}
+.pp::before{color:var(--text)}
+.finbanner{background:var(--s1);border:2px dashed var(--ink)}
+.fbt{font-family:var(--fh);font-size:16px;font-weight:800;color:var(--text);letter-spacing:-.2px;text-transform:none}
+.tsh{background:var(--s1);border-top:2px solid var(--ink)}
+.thandle{background:var(--ink)}
+.rbg{stroke:var(--b2)}
+.tbskip{background:var(--s1);border:2px solid var(--ink);color:var(--text);border-radius:14px}
+.tbmain{border:2px solid var(--ink);border-radius:14px;color:var(--on)}
+.tbplus{flex:.9}
+.tpill{border:2px solid var(--ink);box-shadow:var(--sh);background:var(--s1)}
+.rnum{font-family:var(--fm);font-size:44px;font-weight:800;letter-spacing:-2px}
+.tp-time{font-family:var(--fm);font-size:26px;font-weight:800}
+.tex,.tp-name{font-weight:700;letter-spacing:0;text-transform:none}
+.tex{font-size:17px}
+.tp-name{font-size:15px}
+.wcov{background:var(--bg)}
+.wct{font-family:var(--fh);font-size:26px;font-weight:900;color:var(--text);letter-spacing:-.5px;text-transform:none;line-height:1.15}
+.wcsv{font-family:var(--fm);font-weight:800}
+.wcst{border:2px solid var(--ink);background:var(--s1)}
+.resetbtn,.confyes,.wcbtn{background:var(--btn);color:var(--onbtn);border:2px solid var(--ink);box-shadow:var(--sh);font-weight:800;letter-spacing:0;text-transform:none;font-size:16px}
+.confno,.exbtn{background:var(--s1);color:var(--text);border:2px solid var(--ink);box-shadow:none;font-weight:700;letter-spacing:0;text-transform:none;font-size:16px}
+.tbmain,.tbskip{font-weight:700;letter-spacing:0;text-transform:none;font-size:16px}
+.confbox{background:var(--s1);border:2px solid var(--ink)}
+.conft{font-family:var(--fh);font-size:16px;font-weight:800;letter-spacing:0;text-transform:none}
+.sect{font-family:var(--fh);font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--text)}
+.rrow,.prow{border:2px solid var(--ink);background:var(--s1);border-radius:14px}
+.prn{font-family:var(--fm);color:var(--ink);font-size:22px;font-weight:800}
+.toast{background:var(--ink);color:var(--bg);border:none}
+.foot b{color:var(--sub2)}
+.lt{flex:1;min-width:0}
+.resetnote{color:var(--sub2)}
+.tb,.eb{align-self:flex-start;flex-shrink:0;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-top:3px}
 </style>
 </head>
 <body>
+
+
+<!-- TOAST + EXPORT FALLBACK -->
+<div class="toast" id="toast"></div>
+<div class="confov" id="expov">
+  <div class="confbox">
+    <div class="conft">Скопируй вручную</div>
+    <textarea id="exptxt" readonly></textarea>
+    <div class="confbtns"><button class="confno" onclick="document.getElementById('expov').classList.remove('show')">Закрыть</button></div>
+  </div>
+</div>
 
 <!-- CONFIRM -->
 <div class="confov" id="confov">
   <div class="confbox">
     <div class="conft">Новая неделя?</div>
-    <div class="confs">Все подходы сбросятся.<br>Начнёшь с чистого листа</div>
+    <div class="confs">Подходы сбросятся.<br>История весов и повторов останется</div>
     <div class="confbtns">
       <button class="confno" onclick="hideConf()">Отмена</button>
       <button class="confyes" onclick="doReset()">🔄 Сброс</button>
@@ -332,6 +481,7 @@ body{padding-bottom:calc(110px + var(--safe-bot))}
   </div>
   <div class="tbtns">
     <button class="tbskip" onclick="closeTimer()">Пропустить</button>
+    <button class="tbskip tbplus" onclick="timerAdd(15)">+15 с</button>
     <button class="tbmain" id="tbmain" onclick="timerToggle()">Пауза</button>
   </div>
   <div class="tdone" id="tdone">✓ ВПЕРЁД — следующий подход!</div>
@@ -346,23 +496,24 @@ body{padding-bottom:calc(110px + var(--safe-bot))}
 <!-- TOPBAR -->
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="logo" id="logo">ТРЕН<em>АЖ</em></div>
+    <div class="logo" id="logo">Трен<em>аж</em></div>
     <div class="pw"><div class="pb"><div class="pf" id="pf" style="width:0%"></div></div><div class="pl" id="pl">0 / 0 подходов</div></div>
+    <button class="thbtn" onclick="cycleTheme()" aria-label="Сменить тему"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div>
   <div class="dtabs">
-    <button class="dtab active" style="--tc:var(--mon)" onclick="switchDay('mon',this)">Пн<br>Толчок</button>
-    <button class="dtab" style="--tc:var(--wed)" onclick="switchDay('wed',this)">Ср<br>Тяга</button>
-    <button class="dtab" style="--tc:var(--fri)" onclick="switchDay('fri',this)">Пт<br>Ноги</button>
+    <button class="dtab active" style="--tc:var(--mon)" onclick="switchDay('mon',this)">Пн</button>
+    <button class="dtab" style="--tc:var(--wed)" onclick="switchDay('wed',this)">Ср</button>
+    <button class="dtab" style="--tc:var(--fri)" onclick="switchDay('fri',this)">Пт</button>
   </div>
 </div>
 
 <!-- ══════════════ ПОНЕДЕЛЬНИК ══════════════ -->
 <div class="daypanel active" id="dp-mon" style="--c:var(--mon)">
   <div class="hero">
-    <div class="hs-d"><em style="color:var(--mon)">ПН</em><br>ТОЛ<br>ЧОК</div>
+    <div class="hs-d">Понедельник</div>
     <div class="hs-m">
       <div class="hs-f">Грудь · Плечи · Трицепс · Пресс</div>
-      <div class="hs-chips"><div class="hchip">6 упр.</div><div class="hchip">17 подх.</div><div class="hchip">~50 мин</div></div>
+      <div class="hs-chips"><div class="hchip">6 упр.</div><div class="hchip">17 подх.</div><div class="hchip">~45 мин</div></div>
     </div>
   </div>
 
@@ -372,502 +523,451 @@ body{padding-bottom:calc(110px + var(--safe-bot))}
   <div class="wu" id="wu-mon">
     <div class="wu-hd" onclick="toggleWu('wu-mon')">
       <div class="wu-ico">🔥</div>
-      <div class="wu-info"><div class="wu-tit">Разминка</div><div class="wu-sub">5–7 мин · Перед тренировкой обязательно</div></div>
+      <div class="wu-info"><div class="wu-tit">Разминка</div><div class="wu-sub">6 мин · без оборудования</div></div>
       <div class="wu-arr">▾</div>
     </div>
     <div class="wu-body"><div class="wu-inner">
-      <div class="wustep"><div class="wun">1</div><div class="wut"><b>Вращения в плечах</b> — 10 вперёд + 10 назад каждой рукой. Разогревает ротаторную манжету перед жимами</div></div>
-      <div class="wustep"><div class="wun">2</div><div class="wut"><b>Круговые движения руками</b> — большие круги обеими руками, 15 сек вперёд + 15 сек назад</div></div>
-      <div class="wustep"><div class="wun">3</div><div class="wut"><b>Растяжка груди</b> — сцепи руки за спиной, раскрой грудь, потяни плечи назад. Держи <b>30 сек × 2</b></div></div>
-      <div class="wustep"><div class="wun">4</div><div class="wut"><b>Отжимания от стены</b> — <b>2 × 12 медленно</b>. Разогревает грудь, плечи и трицепс без нагрузки</div></div>
-      <div class="wustep"><div class="wun">5</div><div class="wut"><b>Вращения запястий</b> — 10 раз в каждую сторону. Важно перед хватом на брусьях</div></div>
-      <div class="wustep"><div class="wun">6</div><div class="wut"><b>Боковые наклоны корпуса</b> — 10 раз в каждую сторону медленно. Разогревает кор</div></div>
-      <div class="wunote"><b>Перед жимами:</b> разминочные подходы не считаются в план — пустой гриф 2×10, затем ~50% рабочего веса ×6 и ~75% ×3. Не доводи их до усталости</div>
+      <div class="wustep" data-k="mon-1" onclick="tickWu(this)"><div class="wun">1</div><div class="wut"><b>Пульс вверх, 2 мин</b> — быстрый шаг или велосипед, либо прыжки «звёздочка». Цель: стало тепло, дыхание чуть чаще</div></div><div class="wustep" data-k="mon-2" onclick="tickWu(this)"><div class="wun">2</div><div class="wut"><b>Круги руками</b> — по 10 вперёд и назад, каждый круг больше предыдущего</div></div><div class="wustep" data-k="mon-3" onclick="tickWu(this)"><div class="wun">3</div><div class="wut"><b>Раскрытие груди</b> — руки широко в стороны, затем обними себя. 12 раз плавно, без рывков</div></div><div class="wustep" data-k="mon-4" onclick="tickWu(this)"><div class="wun">4</div><div class="wut"><b>Отжимания</b> — 2 × 8–10, вниз 3 сек. С пола или с упора на скамье, если тяжело. Без усталости</div></div><div class="wustep" data-k="mon-5" onclick="tickWu(this)"><div class="wun">5</div><div class="wut"><b>Кисти</b> — круги кистями по 10 в каждую сторону: они держат вес на жиме и брусьях</div></div>
+      <div class="wunote"><b>Перед жимом лёжа:</b> пустой гриф 2×10, затем ~50% рабочего веса ×6 и ~75% ×3. Эти подходы в план не считаются</div>
     </div></div>
   </div>
 
 
   <div class="finbanner" id="fin-mon"><div class="fbt">💪 Понедельник закрыт!</div><div class="fbs">Грудь, плечи и трицепс поработали на совесть</div></div>
   <div class="exlist" id="list-mon">
-<div class="excard" data-sets="4" data-rest="150" data-day="mon" data-name="Жим штанги лёжа">
+<div class="excard" data-sets="4" data-rest="150" data-day="mon" data-name="Жим штанги лёжа" data-id="mon-bench" data-top="10" data-step="2.5" data-range="6-10">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">01</div><div class="exmain"><div class="extit">Жим штанги лёжа</div><div class="exmus">Грудь + Трицепс + Передняя дельта</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
       <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">6→10</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:30</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Ляг так, чтобы глаза были под грифом. Лопатки сведи и вдави в скамью — они <b>не двигаются</b> весь подход</li>
-          <li><span class="sd">2</span>Ступни <b>плоско на полу</b> под коленями, давят в пол. Ягодицы и таз прижаты к скамье, прогиб в пояснице небольшой</li>
-          <li><span class="sd">3</span>Хват чуть шире плеч — в нижней точке предплечья вертикальны. Большой палец обхватывает гриф</li>
-          <li><span class="sd">4</span>Сними гриф на прямых руках. Опускай <b>2–3 сек</b> к низу груди, локти ~<b>45–60°</b> к корпусу</li>
-          <li><span class="sd">5</span>Лёгкое касание груди без отскока, выжимай вверх. Выдох на жиме</li>
+          <li><span class="sd">1</span><span class="lt">Ляг так, чтобы глаза были под грифом. Лопатки сведи и вдави в скамью — они <b>не двигаются</b> весь подход</span></li>
+          <li><span class="sd">2</span><span class="lt">Ступни <b>плоско на полу</b> под коленями, давят в пол. Ягодицы и таз прижаты к скамье, прогиб в пояснице небольшой</span></li>
+          <li><span class="sd">3</span><span class="lt">Хват чуть шире плеч — в нижней точке предплечья вертикальны. Большой палец обхватывает гриф</span></li>
+          <li><span class="sd">4</span><span class="lt">Сними гриф на прямых руках. Опускай <b>2–3 сек</b> к низу груди, локти ~<b>45–60°</b> к корпусу</span></li>
+          <li><span class="sd">5</span><span class="lt">Лёгкое касание груди без отскока, выжимай вверх. Выдох на жиме</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Первый раз со штангой: <b>пустой гриф</b> (обычно 20 кг, вес написан на грифе) 2×10 для техники, потом подбирай вес</li>
-          <li><span class="tb">✓</span>Работай в стойке с <b>предохранительными упорами</b> на уровне чуть выше груди в нижней точке — или попроси страховку. Один без упоров не жми</li>
-          <li><span class="tb">✓</span>Рабочий вес — такой, чтобы в конце подхода оставалось 1–2 повтора в запасе</li>
+          <li><span class="tb">✓</span><span class="lt">Первый раз со штангой: <b>пустой гриф</b> (обычно 20 кг, вес написан на грифе) 2×10 для техники, потом подбирай вес</span></li>
+          <li><span class="tb">✓</span><span class="lt">Работай в стойке с <b>предохранительными упорами</b> на уровне чуть выше груди в нижней точке — или попроси страховку. Один без упоров не жми</span></li>
+          <li><span class="tb">✓</span><span class="lt">Рабочий вес — такой, чтобы в конце подхода оставалось 1–2 повтора в запасе</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Плечи забиваются раньше груди — локти слишком широко. Держи ~45–60° и лопатки вдавленными</li>
-          <li><span class="eb">!</span>Вес уходит на спину — ступни не на носках, ягодицы не отрываются от скамьи</li>
-          <li><span class="eb">!</span>Отскок от груди — теряется нагрузка и растёт риск травмы</li>
+          <li><span class="eb">!</span><span class="lt">Плечи забиваются раньше груди — локти слишком широко. Держи ~45–60° и лопатки вдавленными</span></li>
+          <li><span class="eb">!</span><span class="lt">Вес уходит на спину — ступни не на носках, ягодицы не отрываются от скамьи</span></li>
+          <li><span class="eb">!</span><span class="lt">Отскок от груди — теряется нагрузка и растёт риск травмы</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">10 повторов во всех подходах → <b>+2.5 кг</b> на следующей тренировке. Не получилось — останься на весе ещё раз</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="3" data-rest="120" data-day="mon" data-name="Жим штанги сидя">
+<div class="excard" data-sets="3" data-rest="120" data-day="mon" data-name="Жим штанги сидя" data-id="mon-press" data-top="12" data-step="2.5" data-range="8-12">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">02</div><div class="exmain"><div class="extit">Жим штанги сидя</div><div class="exmus">Плечи + Трицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
       <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→12</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:00</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Скамья со спинкой почти вертикально, ступни на полу. Гриф снимаешь со стойки на уровне чуть выше головы</li>
-          <li><span class="sd">2</span>Хват чуть шире плеч, предплечья вертикальны. Старт — гриф у ключиц</li>
-          <li><span class="sd">3</span>Жми вверх: голова чуть уходит назад, гриф идёт прямой линией над макушкой. Вверху руки почти прямые</li>
-          <li><span class="sd">4</span>Опускай <b>2–3 сек</b> к ключицам. Пресс напряжён, ягодицы и спина в скамье</li>
+          <li><span class="sd">1</span><span class="lt">Скамья со спинкой почти вертикально, ступни на полу. Гриф снимаешь со стойки на уровне чуть выше головы</span></li>
+          <li><span class="sd">2</span><span class="lt">Хват чуть шире плеч, предплечья вертикальны. Старт — гриф у ключиц</span></li>
+          <li><span class="sd">3</span><span class="lt">Жми вверх: голова чуть уходит назад, гриф идёт прямой линией над макушкой. Вверху руки почти прямые</span></li>
+          <li><span class="sd">4</span><span class="lt">Опускай <b>2–3 сек</b> к ключицам. Пресс напряжён, ягодицы и спина в скамье</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Рабочий вес обычно <b>50–60% от жима лёжа</b> — начни с пустого грифа или 20–30 кг</li>
-          <li><span class="tb">✓</span>Работай в стойке с упорами — гриф всегда можно сбросить на них</li>
+          <li><span class="tb">✓</span><span class="lt">Рабочий вес обычно <b>50–60% от жима лёжа</b> — начни с пустого грифа или 20–30 кг</span></li>
+          <li><span class="tb">✓</span><span class="lt">Работай в стойке с упорами — гриф всегда можно сбросить на них</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Сильный прогиб поясницы (вес на спине) — спина прижата, пресс держи</li>
-          <li><span class="eb">!</span>Жим из-за головы — только перед лицом, иначе страдают шея и плечи</li>
-          <li><span class="eb">!</span>Помогаешь корпусом или ногами — вес слишком тяжёлый</li>
+          <li><span class="eb">!</span><span class="lt">Сильный прогиб поясницы (вес на спине) — спина прижата, пресс держи</span></li>
+          <li><span class="eb">!</span><span class="lt">Жим из-за головы — только перед лицом, иначе страдают шея и плечи</span></li>
+          <li><span class="eb">!</span><span class="lt">Помогаешь корпусом или ногами — вес слишком тяжёлый</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">12 повторов во всех подходах → <b>+2.5 кг</b> (мелкие блины 1.25 по бокам)</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="2" data-rest="150" data-day="mon" data-name="Брусья с наклоном">
+<div class="excard" data-sets="2" data-rest="150" data-day="mon" data-name="Брусья с наклоном" data-id="mon-dips" data-top="10" data-step="2.5" data-range="6-10" data-bw="1">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">03</div><div class="exmain"><div class="extit">Брусья с наклоном</div><div class="exmus">Грудь + Трицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
       <div class="exstats"><div class="exstat"><div class="sv">2</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">6→10</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:30</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Наклон тела вперёд <b>30–45°</b> — чем больше наклон, тем больше грудь. Ноги скрещены позади</li>
-          <li><span class="sd">2</span>Опускайся медленно <b>2–3 сек</b> до тех пор пока плечи не окажутся чуть ниже локтей</li>
-          <li><span class="sd">3</span>Мощно выжимай вверх, <b>не распрямляй</b> руки до конца — держи напряжение в груди</li>
-          <li><span class="sd">4</span>Локти ~<b>45°</b> к корпусу. Выдох вверх, вдох вниз</li>
+          <li><span class="sd">1</span><span class="lt">Наклон тела вперёд <b>30–45°</b> — чем больше наклон, тем больше грудь. Ноги скрещены позади</span></li>
+          <li><span class="sd">2</span><span class="lt">Опускайся медленно <b>2–3 сек</b> до тех пор пока плечи не окажутся чуть ниже локтей</span></li>
+          <li><span class="sd">3</span><span class="lt">Мощно выжимай вверх, <b>не распрямляй</b> руки до конца — держи напряжение в груди</span></li>
+          <li><span class="sd">4</span><span class="lt">Локти ~<b>45°</b> к корпусу. Выдох вверх, вдох вниз</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Представь что хочешь свести руки впереди — включает грудь сильнее</li>
-          <li><span class="tb">✓</span>При дискомфорте в плечах — стоп до точки боли</li>
+          <li><span class="tb">✓</span><span class="lt">Представь что хочешь свести руки впереди — включает грудь сильнее</span></li>
+          <li><span class="tb">✓</span><span class="lt">При дискомфорте в плечах — стоп до точки боли</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Тело вертикально — нагрузка идёт в трицепс, не грудь</li>
-          <li><span class="eb">!</span>Локти сильно в стороны — перегруз плечевого сустава</li>
+          <li><span class="eb">!</span><span class="lt">Тело вертикально — нагрузка идёт в трицепс, не грудь</span></li>
+          <li><span class="eb">!</span><span class="lt">Локти сильно в стороны — перегруз плечевого сустава</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">10 повт во всех подходах → добавляй вес: <b>блин на поясе</b> (пояс для брусьев) или гантель между колен</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="3" data-rest="60" data-day="mon" data-name="Подъём в стороны">
-      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">04</div><div class="exmain"><div class="extit">Подъём в стороны</div><div class="exmus">Средняя дельта</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
-      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">12→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+<div class="excard" data-sets="2" data-rest="60" data-day="mon" data-name="Кроссовер снизу вверх" data-id="mon-fly" data-top="15" data-step="2.5" data-range="12-15">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">04</div><div class="exmain"><div class="extit">Разведения на кроссовере снизу вверх</div><div class="exmus">Верх груди</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">2</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">12→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Оба блока внизу, на концах одинарные ручки. Встань по центру, корпус чуть вперёд, одна нога впереди для устойчивости. Руки вдоль корпуса, локти <b>слегка согнуты</b> — этот угол не меняется весь подход</span></li><li><span class="sd">2</span><span class="lt">Выводи руки дугой вперёд и вверх, пока кисти не сойдутся на уровне подбородка. Пауза <b>1 сек</b>, грудь сжата</span></li><li><span class="sd">3</span><span class="lt">Возвращай руки <b>3 сек</b> до растяжки груди, без рывка в нижней точке</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Верх груди лучше всего включается, когда руки идут <b>снизу вверх</b>. Жим лёжа и брусья грузят его слабее</span></li><li><span class="tb">✓</span><span class="lt">Вес лёгкий или средний: нужно чувствовать грудь, а не плечи</span></li><li><span class="tb">✓</span><span class="lt">Кроссовер занят — разведения гантелей лёжа на скамье (она как раз свободна после жима), те же 2×12→15. Заняты оба — пропусти, план от этого не ломается</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Руки сгибаются и разгибаются — получается жим, а не разведение. Угол в локтях не меняется</span></li><li><span class="eb">!</span><span class="lt">Плечи лезут к ушам — опусти их вниз, грудь раскрыта</span></li><li><span class="eb">!</span><span class="lt">Раскачка корпусом — вес слишком тяжёлый</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="4" data-rest="60" data-day="mon" data-name="Подъём в стороны" data-id="mon-lateral" data-top="15" data-step="1" data-range="12-15">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">05</div><div class="exmain"><div class="extit">Подъём в стороны</div><div class="exmus">Средняя дельта</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">12→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Наклон корпуса 10–15° вперёд. Поднимай строго до <b>параллели с полом</b> — не выше</li>
-          <li><span class="sd">2</span>Мизинец чуть выше большого пальца. Пауза <b>1 сек</b> вверху. Опускай <b>3 сек</b></li>
+          <li><span class="sd">1</span><span class="lt">Наклон корпуса 10–15° вперёд. Поднимай строго до <b>параллели с полом</b> — не выше</span></li>
+          <li><span class="sd">2</span><span class="lt">Мизинец чуть выше большого пальца. Пауза <b>1 сек</b> вверху. Опускай <b>3 сек</b></span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Вес лёгкий: 5–8 кг. Это изоляция, а не сила</li>
-          <li><span class="tb">✓</span>В зале можно делать на нижнем блоке одной рукой — нагрузка постоянная на всём движении</li>
+          <li><span class="tb">✓</span><span class="lt">Вес лёгкий: 5–8 кг. Это изоляция, а не сила</span></li>
+          
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Выше параллели — перегруз надостной мышцы плеча</li>
-          <li><span class="eb">!</span>Рывки и раскачка корпуса — трапеция перехватывает нагрузку</li>
+          <li><span class="eb">!</span><span class="lt">Выше параллели — перегруз надостной мышцы плеча</span></li>
+          <li><span class="eb">!</span><span class="lt">Рывки и раскачка корпуса — трапеция перехватывает нагрузку</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повт → <b>+1–2 кг</b> или пауза 2 сек вверху</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="2" data-rest="60" data-day="mon" data-name="Трицепс на блоке над головой">
-      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">05</div><div class="exmain"><div class="extit">Разгибание на блоке над головой</div><div class="exmus">Трицепс (длинная головка)</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+<div class="excard" data-sets="2" data-rest="60" data-day="mon" data-name="Трицепс на блоке над головой" data-id="mon-ohtri" data-top="15" data-step="2.5" data-range="12-15">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">06</div><div class="exmain"><div class="extit">Разгибание на блоке над головой</div><div class="exmus">Трицепс (длинная головка)</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
       <div class="exstats"><div class="exstat"><div class="sv">2</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">12→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Поставь канатную рукоятку на нижний блок. Встань спиной к блоку, возьми канат двумя руками за головой. Локти подняты вверх, направлены вперёд и прижаты к голове. Одну ногу поставь вперёд для устойчивости</li>
-          <li><span class="sd">2</span>Разгибай руки вперёд-вверх до полного выпрямления над головой. Пауза <b>1 сек</b></li>
-          <li><span class="sd">3</span>Возвращай канат за голову <b>3 сек</b>, чувствуя растяжение трицепса. Двигаются только предплечья</li>
+          <li><span class="sd">1</span><span class="lt">Поставь канатную рукоятку на нижний блок. Встань спиной к блоку, возьми канат двумя руками за головой. Локти подняты вверх, направлены вперёд и прижаты к голове. Одну ногу поставь вперёд для устойчивости</span></li>
+          <li><span class="sd">2</span><span class="lt">Разгибай руки вперёд-вверх до полного выпрямления над головой. Пауза <b>1 сек</b></span></li>
+          <li><span class="sd">3</span><span class="lt">Возвращай канат за голову <b>3 сек</b>, чувствуя растяжение трицепса. Двигаются только предплечья</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Длинная головка трицепса лучше всего растёт, когда рука поднята над головой. Жимы и брусья её грузят слабее</li>
-          <li><span class="tb">✓</span>Вес лёгкий или средний: локти не любят тяжёлых рывков</li>
-          <li><span class="tb">✓</span>Нет блока — разгибай одну гантель двумя руками из-за головы, сидя на скамье</li>
+          <li><span class="tb">✓</span><span class="lt">Длинная головка трицепса лучше всего растёт, когда рука поднята над головой. Жимы и брусья её грузят слабее</span></li>
+          <li><span class="tb">✓</span><span class="lt">Вес лёгкий или средний: локти не любят тяжёлых рывков</span></li>
+          <li><span class="tb">✓</span><span class="lt">Нет блока — разгибай одну гантель двумя руками из-за головы, сидя на скамье</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Локти разъезжаются в стороны или опускаются — нагрузка уходит с трицепса</li>
-          <li><span class="eb">!</span>Раскачка корпусом и прогиб поясницы — вес слишком тяжёлый</li>
-          <li><span class="eb">!</span>Боль в локте — снижай вес сразу, не терпи</li>
+          <li><span class="eb">!</span><span class="lt">Локти разъезжаются в стороны или опускаются — нагрузка уходит с трицепса</span></li>
+          <li><span class="eb">!</span><span class="lt">Раскачка корпусом и прогиб поясницы — вес слишком тяжёлый</span></li>
+          <li><span class="eb">!</span><span class="lt">Боль в локте — снижай вес сразу, не терпи</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="3" data-rest="60" data-day="mon" data-name="Подъём ног в упоре на локтях">
-      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">06</div><div class="exmain"><div class="extit">Подъём ног в упоре на локтях</div><div class="exmus">Нижний пресс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
-      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
-      <div class="exbody"><div class="exinn">
-        <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Встань в «римский стул» (тренажёр с упорами под локти): предплечья на подушках, кисти держат ручки, спина плотно прижата к спинке, плечи опущены вниз</li>
-          <li><span class="sd">2</span>Подними колени выше уровня таза и в верхней точке <b>подкрути таз</b>: поясница округляется и отходит от спинки — это и есть работа пресса</li>
-          <li><span class="sd">3</span>Задержись <b>1 сек</b>, опускай <b>3 сек</b> без маятника. Каждый повтор начинай из полной остановки</li>
-        </ul></div>
-        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Начни с согнутыми коленями. Когда 15 чистых повторов во всех подходах — выпрями ноги: рычаг длиннее, нагрузка выше</li>
-          <li><span class="tb">✓</span>Хват и раскачка здесь не мешают, поэтому пресс устаёт раньше предплечий — это и нужно</li>
-          <li><span class="tb">✓</span>Нет подкрутки таза — работают сгибатели бедра, а не пресс</li>
-          <li><span class="tb">✓</span>Если римский стул занят — подъёмы ног в висе на турнике с согнутыми коленями</li>
-        </ul></div>
-        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Раскачка корпусом — инерция делает работу за пресс</li>
-          <li><span class="eb">!</span>Плечи уходят к ушам, локти съезжают с подушек — держи плечи вниз</li>
-          <li><span class="eb">!</span>Ноги поднимаются без подкрутки таза — повтор не засчитывается</li>
-        </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов с согнутыми коленями → <b>прямые ноги</b> → пауза 2 сек наверху → утяжелители на лодыжках</div></div>
-      </div></div>
-    </div>
+
   </div>
 </div>
 
 <!-- ══════════════ СРЕДА ══════════════ -->
 <div class="daypanel" id="dp-wed" style="--c:var(--wed)">
   <div class="hero">
-    <div class="hs-d"><em style="color:var(--wed)">СР</em><br>ТЯ<br>ГА</div>
+    <div class="hs-d">Среда</div>
     <div class="hs-m">
-      <div class="hs-f">Спина · Бицепс · Задняя дельта · Кор</div>
-      <div class="hs-chips"><div class="hchip">5 упр.</div><div class="hchip">16 подх.</div><div class="hchip">~45 мин</div></div>
+      <div class="hs-f">Спина · Бицепс · Дельты</div>
+      <div class="hs-chips"><div class="hchip">5 упр.</div><div class="hchip">17 подх.</div><div class="hchip">~45 мин</div></div>
     </div>
   </div>
 
 
 
-  <div class="wu" id="wu-wed" style="--c:var(--wed)">
+  <div class="wu" id="wu-wed">
     <div class="wu-hd" onclick="toggleWu('wu-wed')">
       <div class="wu-ico">🔥</div>
-      <div class="wu-info"><div class="wu-tit">Разминка</div><div class="wu-sub">5–7 мин · Перед тренировкой обязательно</div></div>
+      <div class="wu-info"><div class="wu-tit">Разминка</div><div class="wu-sub">6 мин · нужен турник</div></div>
       <div class="wu-arr">▾</div>
     </div>
     <div class="wu-body"><div class="wu-inner">
-      <div class="wustep"><div class="wun" style="background:rgba(0,212,255,.12);border-color:rgba(0,212,255,.3);color:var(--wed)">1</div><div class="wut"><b>Кошка-корова</b> — на четвереньках, чередуй прогиб и округление спины. <b>10 медленных повторов</b>. Готовит позвоночник к тяговым движениям</div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(0,212,255,.12);border-color:rgba(0,212,255,.3);color:var(--wed)">2</div><div class="wut"><b>Вращения лопатками</b> — поднимай плечи к ушам, отводи назад и опускай. <b>10 кругов</b>. Активирует ретракторы лопаток</div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(0,212,255,.12);border-color:rgba(0,212,255,.3);color:var(--wed)">3</div><div class="wut"><b>Тяга сидя в тренажёре на лёгком весе</b> — <b>1 × 12</b> медленно. Включает спину перед подтягиваниями</div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(0,212,255,.12);border-color:rgba(0,212,255,.3);color:var(--wed)">4</div><div class="wut"><b>Вис на турнике</b> — просто виси на вытянутых руках <b>3 × 20 сек</b>. Разогревает хват, плечи, растягивает широчайшие</div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(0,212,255,.12);border-color:rgba(0,212,255,.3);color:var(--wed)">5</div><div class="wut"><b>Наклоны вперёд стоя</b> — ноги прямые, тянись руками к полу. Держи <b>20 сек × 3</b>. Разогревает заднюю поверхность и поясницу</div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(0,212,255,.12);border-color:rgba(0,212,255,.3);color:var(--wed)">6</div><div class="wut"><b>Вращения запястий и предплечий</b> — <b>10 раз в каждую сторону</b>. Готовит хват к длинным подходам на турнике</div></div>
-      <div class="wunote"><b>Перед подтягиваниями:</b> 2 лёгких подхода по 4–5 повторов или просто вис 2×20 сек. В тренажёрах первый подход делай на половинном весе</div>
+      <div class="wustep" data-k="wed-1" onclick="tickWu(this)"><div class="wun">1</div><div class="wut"><b>Пульс вверх, 2 мин</b> — быстрый шаг или велосипед, либо прыжки «звёздочка». Цель: стало тепло, дыхание чуть чаще</div></div><div class="wustep" data-k="wed-2" onclick="tickWu(this)"><div class="wun">2</div><div class="wut"><b>Круги руками</b> — по 10 вперёд и назад, каждый круг больше предыдущего</div></div><div class="wustep" data-k="wed-3" onclick="tickWu(this)"><div class="wun">3</div><div class="wut"><b>Вис на турнике</b> — 2 × 20–30 сек, плечи расслаблены. Греет хват и вытягивает спину</div></div><div class="wustep" data-k="wed-4" onclick="tickWu(this)"><div class="wun">4</div><div class="wut"><b>Лопатки в висе</b> — 2 × 8: руки не сгибаешь, просто опусти плечи вниз и подтянись на пару сантиметров. Включает широчайшие до подтягиваний</div></div><div class="wustep" data-k="wed-5" onclick="tickWu(this)"><div class="wun">5</div><div class="wut"><b>«Крылья»</b> — стоя, руки перед собой, разведи в стороны и сведи лопатки. 12 раз. Будит заднюю дельту и середину спины</div></div>
+      <div class="wunote"><b>Перед подтягиваниями:</b> один лёгкий подход на 3–4 повтора. <b>Перед тягой в тренажёре:</b> один подход ~50% рабочего веса ×10</div>
     </div></div>
   </div>
 
 
   <div class="finbanner" id="fin-wed"><div class="fbt">💪 Среда закрыта!</div><div class="fbs">Спина и бицепс получили всё что нужно</div></div>
   <div class="exlist" id="list-wed">
-<div class="excard" data-sets="4" data-rest="150" data-day="wed" data-name="Подтягивания широким">
+<div class="excard" data-sets="4" data-rest="150" data-day="wed" data-name="Подтягивания широким" data-id="wed-pullup" data-top="10" data-step="2.5" data-range="6-10" data-bw="1">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">01</div><div class="exmain"><div class="extit">Подтягивания широким</div><div class="exmus">Широчайшие + Бицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
       <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">6→10</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:30</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl" style="color:var(--wed)">Техника</div><ul class="steps">
-          <li><span class="sd" style="background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.25);color:var(--wed)">1</span>Хват шире плеч, ладони от себя. <b>Полный разгиб</b> рук внизу — обязательно</li>
-          <li><span class="sd" style="background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.25);color:var(--wed)">2</span>Думай: «привожу локти к карманам». Тяни <b>грудь к перекладине</b>, слегка прогибаясь</li>
-          <li><span class="sd" style="background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.25);color:var(--wed)">3</span>Пауза <b>1 сек</b> вверху, сожми лопатки. Опускайся <b>3 сек</b> до полного разгиба</li>
+          <li><span class="sd" style="background:color-mix(in srgb,var(--wed) 10%,transparent);border-color:color-mix(in srgb,var(--wed) 25%,transparent);color:var(--wed)">1</span>Хват шире плеч, ладони от себя. <b>Полный разгиб</b> рук внизу — обязательно</li>
+          <li><span class="sd" style="background:color-mix(in srgb,var(--wed) 10%,transparent);border-color:color-mix(in srgb,var(--wed) 25%,transparent);color:var(--wed)">2</span>Думай: «привожу локти к карманам». Тяни <b>грудь к перекладине</b>, слегка прогибаясь</li>
+          <li><span class="sd" style="background:color-mix(in srgb,var(--wed) 10%,transparent);border-color:color-mix(in srgb,var(--wed) 25%,transparent);color:var(--wed)">3</span>Пауза <b>1 сек</b> вверху, сожми лопатки. Опускайся <b>3 сек</b> до полного разгиба</li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Подъём делай быстро, опускание — 3 сек. Так развиваются и сила, и скорость тяги, отдельные взрывные подходы не нужны</li>
-          <li><span class="tb">✓</span>Когда пойдут 12 чистых повторов и грудь будет стабильно касаться перекладины — напиши мне, добавим выход силой</li>
+          <li><span class="tb">✓</span><span class="lt">Подъём делай быстро, опускание — 3 сек. Так развиваются и сила, и скорость тяги, отдельные взрывные подходы не нужны</span></li>
+          <li><span class="tb">✓</span><span class="lt">Когда пойдут 12 чистых повторов и грудь будет стабильно касаться перекладины — напиши мне, добавим выход силой</span></li>
         </ul></div>
         <div class="blk"><div class="blbl" style="color:var(--wed)">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Подбородок тянется к турнику — работает шея, не спина</li>
-          <li><span class="eb">!</span>Срезание амплитуды внизу — нет роста широчайших</li>
+          <li><span class="eb">!</span><span class="lt">Подбородок тянется к турнику — работает шея, не спина</span></li>
+          <li><span class="eb">!</span><span class="lt">Срезание амплитуды внизу — нет роста широчайших</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl" style="color:var(--wed)">Прогрессия</div><div class="pp" style="background:rgba(0,212,255,.05);border-color:rgba(0,212,255,.15)">10 повторов во всех подходах → <b>пояс с блином</b> или пауза 3 сек вверху</div></div>
+        <div class="blk"><div class="blbl" style="color:var(--wed)">Прогрессия</div><div class="pp" style="background:color-mix(in srgb,var(--wed) 5%,transparent);border-color:color-mix(in srgb,var(--wed) 15%,transparent)">10 повторов во всех подходах → <b>пояс с блином</b> или пауза 3 сек вверху</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="3" data-rest="120" data-day="wed" data-name="Тяга сидя в тренажёре">
+<div class="excard" data-sets="4" data-rest="120" data-day="wed" data-name="Тяга сидя в тренажёре" data-id="wed-row" data-top="12" data-step="2.5" data-range="8-12">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">02</div><div class="exmain"><div class="extit">Тяга сидя в тренажёре</div><div class="exmus">Широчайшие + Середина спины + Бицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
-      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→12</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:00</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→12</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Подбери сиденье: рукоятки на уровне середины груди. Грудь прижата к упору, руки прямые, лопатки разведены вперёд — это растяжка</li>
-          <li><span class="sd">2</span>Тяни рукоятки к корпусу: сначала <b>сводишь лопатки</b>, потом сгибаешь руки. Локти идут назад вдоль тела</li>
-          <li><span class="sd">3</span>Пауза <b>1–2 сек</b> со сведёнными лопатками. Возвращай <b>3 сек</b> до полной растяжки</li>
+          <li><span class="sd">1</span><span class="lt">Подбери сиденье: рукоятки на уровне середины груди. Грудь прижата к упору, руки прямые, лопатки разведены вперёд — это растяжка</span></li>
+          <li><span class="sd">2</span><span class="lt">Тяни рукоятки к корпусу: сначала <b>сводишь лопатки</b>, потом сгибаешь руки. Локти идут назад вдоль тела</span></li>
+          <li><span class="sd">3</span><span class="lt">Пауза <b>1–2 сек</b> со сведёнными лопатками. Возвращай <b>3 сек</b> до полной растяжки</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Начни с лёгкого веса (по одному 10 кг блину с каждой стороны), подбери так, чтобы последние 2 повтора давались тяжело</li>
-          <li><span class="tb">✓</span>Думай «тяну локтями», а не кистями — так включается спина, а не бицепс</li>
-          <li><span class="tb">✓</span>Если тренажёр сломан — тяга гантели одной рукой в наклоне, 3×8→12 на руку</li>
+          <li><span class="tb">✓</span><span class="lt">Начни с лёгкого веса (по одному 10 кг блину с каждой стороны), подбери так, чтобы последние 2 повтора давались тяжело</span></li>
+          <li><span class="tb">✓</span><span class="lt">Думай «тяну локтями», а не кистями — так включается спина, а не бицепс</span></li>
+          <li><span class="tb">✓</span><span class="lt">Если тренажёр сломан — тяга штанги в наклоне, 3×8→12 (корпус ~45°, спина прямая, тянешь к низу живота)</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Откидываешься назад и тянешь корпусом — работает поясница, не спина</li>
-          <li><span class="eb">!</span>Плечи поднимаются к ушам — опусти их вниз перед каждым повтором</li>
-          <li><span class="eb">!</span>Срезаешь амплитуду на растяжке — спина растёт хуже</li>
+          <li><span class="eb">!</span><span class="lt">Откидываешься назад и тянешь корпусом — работает поясница, не спина</span></li>
+          <li><span class="eb">!</span><span class="lt">Плечи поднимаются к ушам — опусти их вниз перед каждым повтором</span></li>
+          <li><span class="eb">!</span><span class="lt">Срезаешь амплитуду на растяжке — спина растёт хуже</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">12 повторов во всех подходах → <b>+2.5–5 кг</b> (следующий блин)</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="3" data-rest="60" data-day="wed" data-name="Задняя дельта в тренажёре">
+<div class="excard" data-sets="3" data-rest="60" data-day="wed" data-name="Задняя дельта в тренажёре" data-id="wed-reardelt" data-top="15" data-step="2.5" data-range="12-15">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">03</div><div class="exmain"><div class="extit">Разведения в тренажёре на заднюю дельту</div><div class="exmus">Задняя дельта («бабочка» наоборот)</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
       <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">12→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Сядь лицом к подушке «бабочки» (режим обратных разведений): грудь прижата, рукоятки на уровне плеч, руки почти прямые, локти слегка согнуты</li>
-          <li><span class="sd">2</span>Разводи руки назад и в стороны до линии плеч или чуть дальше. Тяни <b>локтями</b>, а не кистями</li>
-          <li><span class="sd">3</span>Пауза <b>1 сек</b>, возвращай <b>3 сек</b>, не опуская плиты до упора на стек</li>
+          <li><span class="sd">1</span><span class="lt">Сядь лицом к подушке «бабочки» (режим обратных разведений): грудь прижата, рукоятки на уровне плеч, руки почти прямые, локти слегка согнуты</span></li>
+          <li><span class="sd">2</span><span class="lt">Разводи руки назад и в стороны до линии плеч или чуть дальше. Тяни <b>локтями</b>, а не кистями</span></li>
+          <li><span class="sd">3</span><span class="lt">Пауза <b>1 сек</b>, возвращай <b>3 сек</b>, не опуская плиты до упора на стек</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Вес лёгкий: это маленькая мышца, чистое движение важнее цифры на стеке</li>
-          <li><span class="tb">✓</span>Нужна для баланса плеч — в понедельник тебе много жимов, и без задней дельты плечи начнут заваливаться вперёд</li>
-          <li><span class="tb">✓</span>Если тренажёр сломан — разведения лёгких гантелей в наклоне, 3×12→15</li>
+          <li><span class="tb">✓</span><span class="lt">Вес лёгкий: это маленькая мышца, чистое движение важнее цифры на стеке</span></li>
+          <li><span class="tb">✓</span><span class="lt">Нужна для баланса плеч — в понедельник тебе много жимов, и без задней дельты плечи начнут заваливаться вперёд</span></li>
+          <li><span class="tb">✓</span><span class="lt">Если тренажёр сломан — разведения лёгких гантелей в наклоне, 3×12→15</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Слишком тяжёлый вес — включаются трапеции и спина, дельта отдыхает</li>
-          <li><span class="eb">!</span>Раскачка корпусом и отрыв груди от подушки</li>
-          <li><span class="eb">!</span>Сводишь лопатки в начале движения — тогда работает спина, а не дельта</li>
+          <li><span class="eb">!</span><span class="lt">Слишком тяжёлый вес — включаются трапеции и спина, дельта отдыхает</span></li>
+          <li><span class="eb">!</span><span class="lt">Раскачка корпусом и отрыв груди от подушки</span></li>
+          <li><span class="eb">!</span><span class="lt">Сводишь лопатки в начале движения — тогда работает спина, а не дельта</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="3" data-rest="75" data-day="wed" data-name="Бицепс в тренажёре">
+<div class="excard" data-sets="3" data-rest="75" data-day="wed" data-name="Бицепс в тренажёре" data-id="wed-curl" data-top="15" data-step="2.5" data-range="10-15">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">04</div><div class="exmain"><div class="extit">Сгибания на бицепс в тренажёре</div><div class="exmus">Бицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
       <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:15</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Подбери сиденье: локти лежат на подушке, подмышки у верхнего края упора</li>
-          <li><span class="sd">2</span>Сгибай руки до плеч, пауза <b>1 сек</b> вверху. Выдох на подъёме</li>
-          <li><span class="sd">3</span>Опускай <b>3 сек</b> почти до прямых рук, без броска вниз</li>
+          <li><span class="sd">1</span><span class="lt">Подбери сиденье: локти лежат на подушке, подмышки у верхнего края упора</span></li>
+          <li><span class="sd">2</span><span class="lt">Сгибай руки до плеч, пауза <b>1 сек</b> вверху. Выдох на подъёме</span></li>
+          <li><span class="sd">3</span><span class="lt">Опускай <b>3 сек</b> почти до прямых рук, без броска вниз</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Локти не отрываются от подушки, плечи не поднимаются</li>
-          <li><span class="tb">✓</span>Вес лёгкий-средний: важнее чистое движение и медленный негатив</li>
-          <li><span class="tb">✓</span>Если тренажёр сломан — сгибания гантелей сидя, 3×10→12</li>
+          <li><span class="tb">✓</span><span class="lt">Локти не отрываются от подушки, плечи не поднимаются</span></li>
+          <li><span class="tb">✓</span><span class="lt">Вес лёгкий-средний: важнее чистое движение и медленный негатив</span></li>
+          <li><span class="tb">✓</span><span class="lt">Если тренажёр сломан — сгибания гантелей сидя, 3×10→12</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Раскачка корпусом — бицепс отключается</li>
-          <li><span class="eb">!</span>Бросаешь вес вниз — теряешь половину работы и грузишь сухожилия локтя</li>
-          <li><span class="eb">!</span>Слишком тяжёлый вес — локти не любят рывков</li>
+          <li><span class="eb">!</span><span class="lt">Раскачка корпусом — бицепс отключается</span></li>
+          <li><span class="eb">!</span><span class="lt">Бросаешь вес вниз — теряешь половину работы и грузишь сухожилия локтя</span></li>
+          <li><span class="eb">!</span><span class="lt">Слишком тяжёлый вес — локти не любят рывков</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+2.5 кг</b> (следующая пластина на стеке)</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="3" data-rest="60" data-day="wed" data-name="Русский твист с блином">
-      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">05</div><div class="exmain"><div class="extit">Русский твист с блином</div><div class="exmus">Косые мышцы живота</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+<div class="excard" data-sets="3" data-rest="60" data-day="wed" data-name="Подъём ног в упоре на локтях" data-id="wed-legraise" data-top="15" data-step="0" data-range="10-15" data-bw="1">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">05</div><div class="exmain"><div class="extit">Подъём ног в упоре на локтях</div><div class="exmus">Нижний пресс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
       <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Сядь на пол (лучше на коврик), колени согнуты, ступни стоят на полу. Отклони корпус назад примерно на 45°, спина прямая, не круглая. Держи блин 5 кг двумя руками перед грудью</li>
-          <li><span class="sd">2</span>Поверни корпус вправо и коснись блином пола у бедра, затем поверни влево и коснись пола с другой стороны. Вправо и влево — это <b>1 повтор</b>. Обе стороны идут в одном подходе, без остановки</li>
-          <li><span class="sd">3</span>Поворачивай грудную клетку и плечи, а не только руки. Смотри на блин, двигайся плавно и без рывков</li>
+          <li><span class="sd">1</span><span class="lt">Встань в «римский стул» (тренажёр с упорами под локти): предплечья на подушках, кисти держат ручки, спина плотно прижата к спинке, плечи опущены вниз</span></li>
+          <li><span class="sd">2</span><span class="lt">Подними колени выше уровня таза и в верхней точке <b>подкрути таз</b>: поясница округляется и отходит от спинки — это и есть работа пресса</span></li>
+          <li><span class="sd">3</span><span class="lt">Задержись <b>1 сек</b>, опускай <b>3 сек</b> без маятника. Каждый повтор начинай из полной остановки</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Стопы на полу — легче. Когда пойдёт чисто, подними ноги в воздух: нагрузка вырастет</li>
-          <li><span class="tb">✓</span>Вес начни с 5 кг (можно взять гантель). Лучше лёгкий вес и чистый поворот, чем тяжёлый с рывками</li>
-          <li><span class="tb">✓</span>Хват и спина здесь не мешают, поэтому косые устанут первыми</li>
+          <li><span class="tb">✓</span><span class="lt">Начни с согнутыми коленями. Когда 15 чистых повторов во всех подходах — выпрями ноги: рычаг длиннее, нагрузка выше</span></li>
+          <li><span class="tb">✓</span><span class="lt">Хват и раскачка здесь не мешают, поэтому пресс устаёт раньше предплечий — это и нужно</span></li>
+          <li><span class="tb">✓</span><span class="lt">Нет подкрутки таза — работают сгибатели бедра, а не пресс</span></li>
+          <li><span class="tb">✓</span><span class="lt">Если римский стул занят — подъёмы ног в висе на турнике с согнутыми коленями</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Спина округляется — отклонись назад чуть меньше и держи грудь поднятой</li>
-          <li><span class="eb">!</span>Двигаешь только руками, корпус стоит — косые не работают</li>
-          <li><span class="eb">!</span>Слишком тяжёлый блин и рывки — риск для поясницы</li>
-          <li><span class="eb">!</span>Ёрзаешь тазом по полу — таз остаётся на месте, вращается корпус</li>
+          <li><span class="eb">!</span><span class="lt">Раскачка корпусом — инерция делает работу за пресс</span></li>
+          <li><span class="eb">!</span><span class="lt">Плечи уходят к ушам, локти съезжают с подушек — держи плечи вниз</span></li>
+          <li><span class="eb">!</span><span class="lt">Ноги поднимаются без подкрутки таза — повтор не засчитывается</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → блин тяжелее (+2.5 кг) или ступни в воздухе</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов с согнутыми коленями → <b>прямые ноги</b> → пауза 2 сек наверху → утяжелители на лодыжках</div></div>
       </div></div>
     </div>
+
+
   </div>
 </div>
 
 <!-- ══════════════ ПЯТНИЦА ══════════════ -->
 <div class="daypanel" id="dp-fri" style="--c:var(--fri)">
   <div class="hero">
-    <div class="hs-d"><em style="color:var(--fri)">ПТ</em><br>НО<br>ГИ</div>
+    <div class="hs-d">Пятница</div>
     <div class="hs-m">
       <div class="hs-f">Ноги · Ягодицы · Икры · Пресс</div>
-      <div class="hs-chips"><div class="hchip">6 упр.</div><div class="hchip">15 подх.</div><div class="hchip">~48 мин</div></div>
+      <div class="hs-chips"><div class="hchip">5 упр.</div><div class="hchip">16 подх.</div><div class="hchip">~40 мин</div></div>
     </div>
   </div>
 
-  <div class="wu" id="wu-fri" style="--c:var(--fri)">
+  <div class="wu" id="wu-fri">
     <div class="wu-hd" onclick="toggleWu('wu-fri')">
       <div class="wu-ico">🔥</div>
-      <div class="wu-info"><div class="wu-tit">Разминка</div><div class="wu-sub">5–7 мин · Перед тренировкой обязательно</div></div>
+      <div class="wu-info"><div class="wu-tit">Разминка</div><div class="wu-sub">6 мин · без оборудования</div></div>
       <div class="wu-arr">▾</div>
     </div>
     <div class="wu-body"><div class="wu-inner">
-      <div class="wustep"><div class="wun" style="background:rgba(255,98,0,.12);border-color:rgba(255,98,0,.3);color:var(--fri)">1</div><div class="wut"><b>Махи ногами</b> — держась за опору, вперёд-назад и в стороны. <b>10 раз × каждая нога</b>. Разогревает тазобедренный сустав</div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(255,98,0,.12);border-color:rgba(255,98,0,.3);color:var(--fri)">2</div><div class="wut"><b>Круговые движения тазом</b> — руки на бёдрах, вращай тазом. <b>10 раз в каждую сторону</b></div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(255,98,0,.12);border-color:rgba(255,98,0,.3);color:var(--fri)">3</div><div class="wut"><b>Приседания без веса</b> — медленно с паузой 2 сек внизу. <b>2 × 12</b>. Разогревает колени, квадрицепс и голеностоп</div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(255,98,0,.12);border-color:rgba(255,98,0,.3);color:var(--fri)">4</div><div class="wut"><b>Выпады на месте</b> — <b>2 × 8 на каждую ногу</b>. Готовит стабилизаторы и растягивает сгибатели бедра</div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(255,98,0,.12);border-color:rgba(255,98,0,.3);color:var(--fri)">5</div><div class="wut"><b>Растяжка квадрицепса стоя</b> — стоя на одной ноге потяни стопу к ягодице. Держи <b>30 сек × каждую ногу</b></div></div>
-      <div class="wustep"><div class="wun" style="background:rgba(255,98,0,.12);border-color:rgba(255,98,0,.3);color:var(--fri)">6</div><div class="wut"><b>Подъёмы на носки без веса — с двух ног</b> — <b>2 × 20 медленно</b>. Разогревает икры и голеностоп</div></div>
-      <div class="wunote"><b>Перед приседами:</b> пустой гриф 2×10, затем ~50% рабочего веса ×6 и ~75% ×3. Разминочные подходы не считаются в план. Колени холодные — разогревай дольше</div>
+      <div class="wustep" data-k="fri-1" onclick="tickWu(this)"><div class="wun">1</div><div class="wut"><b>Пульс вверх, 2 мин</b> — быстрый шаг или велосипед, либо прыжки «звёздочка». Цель: стало тепло, дыхание чуть чаще</div></div><div class="wustep" data-k="fri-2" onclick="tickWu(this)"><div class="wun">2</div><div class="wut"><b>Приседания с собственным весом</b> — 2 × 12, пауза 2 сек внизу, колени по линии носков. Это сразу разогрев суставов</div></div><div class="wustep" data-k="fri-3" onclick="tickWu(this)"><div class="wun">3</div><div class="wut"><b>Ягодичный мост</b> — 15 раз, пауза 1 сек вверху. Включает ягодицы</div></div><div class="wustep" data-k="fri-4" onclick="tickWu(this)"><div class="wun">4</div><div class="wut"><b>Наклон с прямой спиной</b> — 10 раз, колени чуть согнуты, таз назад, как в румынской тяге без веса</div></div><div class="wustep" data-k="fri-5" onclick="tickWu(this)"><div class="wun">5</div><div class="wut"><b>Подъёмы на носки</b> — 15 раз. Икры и голеностоп перед приседом</div></div>
+      <div class="wunote"><b>Перед приседом:</b> пустой гриф 2×8, затем ~50% рабочего веса ×5 и ~75% ×3. Эти подходы в план не считаются</div>
     </div></div>
   </div>
 
 
   <div class="finbanner" id="fin-fri"><div class="fbt">🏆 Пятница закрыта!</div><div class="fbs">Ноги сделаны. Отдыхай — заслужил</div></div>
   <div class="exlist" id="list-fri">
-<div class="excard" data-sets="3" data-rest="150" data-day="fri" data-name="Приседания со штангой">
+<div class="excard" data-sets="4" data-rest="150" data-day="fri" data-name="Приседания со штангой" data-id="fri-squat" data-top="12" data-step="5" data-range="8-12">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">01</div><div class="exmain"><div class="extit">Приседания со штангой</div><div class="exmus">Квадрицепс + Ягодицы</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
-      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→12</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:30</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→12</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:30</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Гриф на задней части трапеций, не на шее. Хват чуть шире плеч, локти назад-вниз, грудь высоко. Сними со стойки и сделай 2 шага назад</li>
-          <li><span class="sd">2</span>Ноги чуть шире плеч, носки развёрнуты на 15–30°. Вдох, пресс напряжён как перед ударом в живот</li>
-          <li><span class="sd">3</span>Садись <b>2–3 сек</b>: таз назад-вниз, колени идут по линии носков. Глубина — бёдра минимум параллельно полу</li>
-          <li><span class="sd">4</span>Вставай через <b>всю стопу</b>, выдох на подъёме. Корпус держит тот же наклон, поясница нейтральна</li>
+          <li><span class="sd">1</span><span class="lt">Гриф на задней части трапеций, не на шее. Хват чуть шире плеч, локти назад-вниз, грудь высоко. Сними со стойки и сделай 2 шага назад</span></li>
+          <li><span class="sd">2</span><span class="lt">Ноги чуть шире плеч, носки развёрнуты на 15–30°. Вдох, пресс напряжён как перед ударом в живот</span></li>
+          <li><span class="sd">3</span><span class="lt">Садись <b>2–3 сек</b>: таз назад-вниз, колени идут по линии носков. Глубина — бёдра минимум параллельно полу</span></li>
+          <li><span class="sd">4</span><span class="lt">Вставай через <b>всю стопу</b>, выдох на подъёме. Корпус держит тот же наклон, поясница нейтральна</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Первый раз: <b>пустой гриф</b> 2×10 для техники, потом добавляй по 5–10 кг, пока 8-й повтор не станет тяжёлым</li>
-          <li><span class="tb">✓</span>Предохранительные упоры ставь чуть <b>ниже самой нижней точки</b> приседа. Не вывез повтор — опусти гриф на упоры, не борись</li>
-          <li><span class="tb">✓</span>Обувь с плоской жёсткой подошвой, а не мягкие кроссовки с амортизацией</li>
+          <li><span class="tb">✓</span><span class="lt">Первый раз: <b>пустой гриф</b> 2×10 для техники, потом добавляй по 5–10 кг, пока 8-й повтор не станет тяжёлым</span></li>
+          <li><span class="tb">✓</span><span class="lt">Предохранительные упоры ставь чуть <b>ниже самой нижней точки</b> приседа. Не вывез повтор — опусти гриф на упоры, не борись</span></li>
+          <li><span class="tb">✓</span><span class="lt">Обувь с плоской жёсткой подошвой, а не мягкие кроссовки с амортизацией</span></li><li><span class="tb">✓</span><span class="lt">Пока жим ногами и разгибания сломаны, квадрицепс получает только этот присед: в каждом подходе оставляй 1–2 повтора в запасе, но не меньше. Починят — добавим разгибания на 3 подхода</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Колени заваливаются внутрь — главный риск травмы</li>
-          <li><span class="eb">!</span>Поясница округляется внизу — уменьши глубину и держи пресс</li>
-          <li><span class="eb">!</span>Пятки отрываются — сместись весом на середину стопы</li>
-          <li><span class="eb">!</span>Полуприсед — ягодицы и квадрицепс почти не работают</li>
+          <li><span class="eb">!</span><span class="lt">Колени заваливаются внутрь — главный риск травмы</span></li>
+          <li><span class="eb">!</span><span class="lt">Поясница округляется внизу — уменьши глубину и держи пресс</span></li>
+          <li><span class="eb">!</span><span class="lt">Пятки отрываются — сместись весом на середину стопы</span></li>
+          <li><span class="eb">!</span><span class="lt">Полуприсед — ягодицы и квадрицепс почти не работают</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">12 повторов во всех подходах → <b>+5 кг</b>. Ноги прогрессируют быстрее верха</div></div>
       </div></div>
     </div>
 
-    <div class="excard" data-sets="2" data-rest="90" data-day="fri" data-name="Выпады назад">
-      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">02</div><div class="exmain"><div class="extit">Выпады назад с гантелями</div><div class="exmus">Квадрицепс + Ягодицы</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
-      <div class="exstats"><div class="exstat"><div class="sv">2</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→12</div><div class="sk">На ногу</div></div><div class="exstat"><div class="sv">1:30</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+    <div class="excard" data-sets="3" data-rest="120" data-day="fri" data-name="Румынская тяга" data-id="fri-rdl" data-top="10" data-step="5" data-range="8-10">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">02</div><div class="exmain"><div class="extit">Румынская тяга со штангой</div><div class="exmus">Ягодицы + Задняя поверхность бедра</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→10</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Встань прямо, гантели в руках вдоль тела (в первые недели можно без веса). Ноги на ширине таза, пресс напряжён, корпус ровный</li>
-          <li><span class="sd">2</span>Сделай шаг назад одной ногой и опускайся, пока заднее колено почти не коснётся пола. Переднее колено над стопой, голень почти вертикальна</li>
-          <li><span class="sd">3</span>Оттолкнись передней ногой и вернись в старт, следующий шаг делай другой ногой. Ноги чередуются без остановок. <b>10→12 шагов на каждую ногу</b> — это один подход</li>
+          <li><span class="sd">1</span><span class="lt">Гриф в руках, хват чуть шире бёдер. Ноги на ширине таза, колени чуть согнуты (10–15°), лопатки сведены, спина прямая, пресс напряжён</span></li>
+          <li><span class="sd">2</span><span class="lt">Отводи <b>таз назад</b>, как будто закрываешь дверь ягодицами. Гриф скользит вдоль ног. Колени дополнительно не сгибаются — это не присед</span></li>
+          <li><span class="sd">3</span><span class="lt">Опускай <b>2–3 сек</b> до середины голени или до сильного натяжения задней поверхности бедра, пока спина остаётся прямой</span></li>
+          <li><span class="sd">4</span><span class="lt">Вставай, толкая таз вперёд и сжимая ягодицы вверху. Вверху не прогибайся в пояснице</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Шаг назад мягче для колен, чем шаг вперёд, и не требует много места</li>
-          <li><span class="tb">✓</span>Начни с собственным весом, потом гантели по 8–10 кг. Это путь к одноногим приседаниям</li>
-          <li><span class="tb">✓</span>Приседания дают квадрицепсу всего 3 подхода в неделю — выпады добавляют объём без тренажёров</li>
+          <li><span class="tb">✓</span><span class="lt">Первый раз: пустой гриф 2×10, потом добавляй по 5 кг. Вес бери с запасом 2–3 повтора: сохранить спину важнее цифры</span></li>
+          <li><span class="tb">✓</span><span class="lt">Идёт после приседа, когда поясница уже поработала. Техника ломается — снижай вес, а не геройствуй</span></li>
+          <li><span class="tb">✓</span><span class="lt">Гриф всё время касается ног: чем он ближе, тем меньше нагрузка на поясницу</span></li>
+          <li><span class="tb">✓</span><span class="lt">Заменяет выпады: ягодицы и задняя поверхность бедра получают нагрузку без лишних повторений</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Переднее колено уходит вперёд за носок или внутрь</li>
-          <li><span class="eb">!</span>Короткий шаг — вся нагрузка падает на колено</li>
-          <li><span class="eb">!</span>Корпус заваливается вперёд — держи грудь поднятой</li>
-          <li><span class="eb">!</span>Бросаешь себя вниз без контроля — опускайся 2 сек</li>
+          <li><span class="eb">!</span><span class="lt">Округление поясницы — главная причина травм спины. Остановись на глубине, где спина ещё держится</span></li>
+          <li><span class="eb">!</span><span class="lt">Гриф далеко от ног — огромный рычаг на позвоночник</span></li>
+          <li><span class="eb">!</span><span class="lt">Колени сильно сгибаются — получается присед, и бёдра почти не работают</span></li>
+          <li><span class="eb">!</span><span class="lt">Прогиб в пояснице вверху — выпрямляйся плавно, без «мостика»</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">12 шагов на ногу во всех подходах → гантели тяжелее (+2 кг в каждой руке). Потом болгарские сплит-приседания, позже пистолет</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">10 повторов во всех подходах → <b>+5 кг</b>. Технику не меняй, добавляй только вес</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="3" data-rest="75" data-day="fri" data-name="Сгибания ног лёжа">
+<div class="excard" data-sets="3" data-rest="75" data-day="fri" data-name="Сгибания ног лёжа" data-id="fri-legcurl" data-top="15" data-step="2.5" data-range="10-15">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">03</div><div class="exmain"><div class="extit">Сгибания ног лёжа в тренажёре</div><div class="exmus">Задняя поверхность бедра</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
       <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:15</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Ляг лицом вниз: валик на задней части голени над пяткой, колени на краю скамьи, таз прижат</li>
-          <li><span class="sd">2</span>Сгибай ноги до угла 90° и больше, пауза <b>1 сек</b>, выдох</li>
-          <li><span class="sd">3</span>Опускай <b>3 сек</b> почти до полного разгиба</li>
+          <li><span class="sd">1</span><span class="lt">Ляг лицом вниз: валик на задней части голени над пяткой, колени на краю скамьи, таз прижат</span></li>
+          <li><span class="sd">2</span><span class="lt">Сгибай ноги до угла 90° и больше, пауза <b>1 сек</b>, выдох</span></li>
+          <li><span class="sd">3</span><span class="lt">Опускай <b>3 сек</b> почти до полного разгиба</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Приседания грузят заднюю поверхность бедра слабо — здесь она получает основную работу</li>
-          <li><span class="tb">✓</span>Вес умеренный: важна медленная негативная фаза</li>
-          <li><span class="tb">✓</span>Если тренажёр сломан — румынская тяга с гантелями: 3×10→12, спина прямая, гантели скользят вдоль ног</li>
+          <li><span class="tb">✓</span><span class="lt">Румынская тяга грузит бедро через таз, сгибания — через колено. Вместе они закрывают всю заднюю поверхность</span></li>
+          <li><span class="tb">✓</span><span class="lt">Вес умеренный: важна медленная негативная фаза</span></li>
+          <li><span class="tb">✓</span><span class="lt">Если тренажёр сломан — сгибания ног лёжа на скамье с лёгкой гантелью (5–8 кг), зажатой стопами: 3×10→12</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Таз отрывается от скамьи — прижимай его всё время</li>
-          <li><span class="eb">!</span>Рывок и бросок вниз — теряется нагрузка</li>
-          <li><span class="eb">!</span>Слишком тяжёлый вес — работает поясница вместо бедра</li>
+          <li><span class="eb">!</span><span class="lt">Таз отрывается от скамьи — прижимай его всё время</span></li>
+          <li><span class="eb">!</span><span class="lt">Рывок и бросок вниз — теряется нагрузка</span></li>
+          <li><span class="eb">!</span><span class="lt">Слишком тяжёлый вес — работает поясница вместо бедра</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+2.5–5 кг</b> (следующая пластина)</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="3" data-rest="60" data-day="fri" data-name="Подъём на носки стоя">
+<div class="excard" data-sets="4" data-rest="60" data-day="fri" data-name="Подъём на носки стоя" data-id="fri-calf" data-top="15" data-step="5" data-range="10-15">
       <div class="exhd" onclick="toggleCard(this)"><div class="exnum">04</div><div class="exmain"><div class="extit">Подъём на носки стоя</div><div class="exmus">Икры (икроножная)</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
-      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Встань носками на край платформы: в тренажёре для икр стоя, либо в смите (гриф на трапециях), либо на блин с гантелями в руках. Пятки свободно свисают, колени прямые, но не «заперты»</li>
-          <li><span class="sd">2</span>Опусти пятки максимально вниз — полная растяжка икр, пауза <b>1 сек</b></li>
-          <li><span class="sd">3</span>Поднимись на носки <b>максимально высоко</b>, задержись <b>1–2 сек</b> вверху и опускай <b>3 сек</b></li>
+          <li><span class="sd">1</span><span class="lt">Встань носками на край платформы: в тренажёре для икр стоя, либо в смите (гриф на трапециях), либо на блин с гантелями в руках. Пятки свободно свисают, колени прямые, но не «заперты»</span></li>
+          <li><span class="sd">2</span><span class="lt">Опусти пятки максимально вниз — полная растяжка икр, пауза <b>1 сек</b></span></li>
+          <li><span class="sd">3</span><span class="lt">Поднимись на носки <b>максимально высоко</b>, задержись <b>1–2 сек</b> вверху и опускай <b>3 сек</b></span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Стоя работает икроножная — это верхняя, заметная часть икры. Сидя её почти нет, поэтому оба варианта нужны</li>
-          <li><span class="tb">✓</span>Здесь вес тяжелее, чем сидя: икроножная лучше растёт на 10–15 повторах</li>
-          <li><span class="tb">✓</span>Колени держи прямыми весь подход — согнёшь, и нагрузка уйдёт с икроножной</li>
+          <li><span class="tb">✓</span><span class="lt">Стоя работает икроножная — это верхняя, заметная часть икры. Сидя её почти нет, поэтому оба варианта нужны</span></li>
+          <li><span class="tb">✓</span><span class="lt">Здесь вес тяжелее, чем сидя: икроножная лучше растёт на 10–15 повторах</span></li>
+          <li><span class="tb">✓</span><span class="lt">Колени держи прямыми весь подход — согнёшь, и нагрузка уйдёт с икроножной</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Пружинишь внизу — вместо растяжки используешь отскок</li>
-          <li><span class="eb">!</span>Сгибаешь колени и помогаешь себе — теряется смысл упражнения</li>
-          <li><span class="eb">!</span>Неполная амплитуда — икры не растут от частичных движений</li>
-          <li><span class="eb">!</span>Делаешь быстро — пропадает негативная фаза</li>
+          <li><span class="eb">!</span><span class="lt">Пружинишь внизу — вместо растяжки используешь отскок</span></li>
+          <li><span class="eb">!</span><span class="lt">Сгибаешь колени и помогаешь себе — теряется смысл упражнения</span></li>
+          <li><span class="eb">!</span><span class="lt">Неполная амплитуда — икры не растут от частичных движений</span></li>
+          <li><span class="eb">!</span><span class="lt">Делаешь быстро — пропадает негативная фаза</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+5 кг</b>. Потом можно перейти на одну ногу</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="2" data-rest="45" data-day="fri" data-name="Подъём на носки сидя">
-      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">05</div><div class="exmain"><div class="extit">Подъём на носки сидя в тренажёре</div><div class="exmus">Икры (камбаловидная)</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
-      <div class="exstats"><div class="exstat"><div class="sv">2</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">12→20</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">0:45</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
+
+
+<div class="excard" data-sets="2" data-rest="60" data-day="fri" data-name="Скручивания на кроссовере" data-id="fri-cablecrunch" data-top="15" data-step="2.5" data-range="10-15">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">05</div><div class="exmain"><div class="extit">Скручивания на кроссовере</div><div class="exmus">Пресс (верх + середина)</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">2</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
-        <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Колени под валик, носки на платформе, пятки свободно свисают</li>
-          <li><span class="sd">2</span>Опусти пятки максимально вниз — растяжка икр, это старт</li>
-          <li><span class="sd">3</span>Поднимайся на носки <b>максимально высоко</b>, пауза <b>1–2 сек</b> вверху</li>
-          <li><span class="sd">4</span>Опускай <b>3 сек</b> в полную растяжку</li>
-        </ul></div>
-        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Сидя с согнутыми коленями больше работает глубокая икроножная (камбаловидная) — она даёт икрам толщину</li>
-          <li><span class="tb">✓</span>Повторов больше, чем в других упражнениях: икры выносливые и любят объём</li>
-          <li><span class="tb">✓</span>Если тренажёра нет — сядь на скамью, поставь носки на блин, гантель положи на колени</li>
-        </ul></div>
-        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Пружинишь внизу — вместо растяжки используешь отскок</li>
-          <li><span class="eb">!</span>Неполная амплитуда — икры не растут от частичных движений</li>
-          <li><span class="eb">!</span>Делаешь быстро — пропадает негативная фаза</li>
-        </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">20 повторов во всех подходах → <b>+5 кг</b></div></div>
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Блок вверху, на нём канатная рукоять. Встань на колени лицом к блоку, возьми канат двумя руками у лба. Таз над коленями — он <b>не двигается</b> весь подход</span></li><li><span class="sd">2</span><span class="lt">Скручивай корпус вниз: тяни рёбра к тазу, локти идут к коленям, спина округляется — это и есть работа пресса. Выдох внизу, пауза <b>1 сек</b></span></li><li><span class="sd">3</span><span class="lt">Возвращайся <b>3 сек</b>, не разгибаясь полностью — пресс остаётся напряжённым</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">В отличие от скамьи, вес здесь растёт пластинами — прогрессировать можно сколько угодно</span></li><li><span class="tb">✓</span><span class="lt">Руки только держат канат у головы, вниз тянет корпус</span></li><li><span class="tb">✓</span><span class="lt">Начни с лёгкого веса и поймай движение, потом добавляй</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Садишься на пятки или тянешь корпус бёдрами — работают сгибатели бедра, а не пресс</span></li><li><span class="eb">!</span><span class="lt">Тянешь канат руками — работают руки и спина</span></li><li><span class="eb">!</span><span class="lt">Слишком тяжёлый вес — ломается поясница</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="2" data-rest="60" data-day="fri" data-name="Скручивания на наклонной">
-      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">06</div><div class="exmain"><div class="extit">Скручивания на наклонной скамье</div><div class="exmus">Верхний + Средний пресс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
-      <div class="exstats"><div class="exstat"><div class="sv">2</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
-      <div class="stw"><div class="sthint">Нажми на подход после завершения — таймер запустится автоматически</div><div class="stdots"></div></div>
-      <div class="exbody"><div class="exinn">
-        <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span>Зафиксируй ступни под валиками, ляг на скамью. Блин держи двумя руками на груди (первые 1–2 недели можно без веса)</li>
-          <li><span class="sd">2</span>Скручивай корпус, поднимая лопатки и поясницу примерно до 30–45°. Полностью не садись</li>
-          <li><span class="sd">3</span>Пауза <b>1 сек</b> вверху, выдох. Опускай <b>3 сек</b> без расслабления внизу</li>
-        </ul></div>
-        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span>Чем круче наклон скамьи, тем тяжелее — начни с небольшого угла</li>
-          <li><span class="tb">✓</span>Вес начинай с 5 кг и добавляй блином по 2.5 кг</li>
-        </ul></div>
-        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
-          <li><span class="eb">!</span>Полный подъём корпуса — работают сгибатели бедра, а не пресс</li>
-          <li><span class="eb">!</span>Рывок шеей и раскачка — риск для шеи и спины</li>
-        </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → блин тяжелее (+2.5 кг)</div></div>
-      </div></div>
-    </div>
   </div>
 
   <div class="resetw">
     <button class="resetbtn" onclick="showConf()">🔄 Следующая неделя</button>
-    <div class="resetnote">Сбрасывает все подходы — начнёшь с чистого листа</div>
+    <div class="resetnote">Сбрасывает подходы. Веса и повторы остаются в истории</div>
+    <button class="resetbtn exbtn" onclick="exportLog()">📋 Скопировать итоги</button>
+    <div class="resetnote">Раз в 4–6 недель отправь итоги Claude — он подправит план</div>
   </div>
 
 </div>
@@ -880,17 +980,17 @@ body{padding-bottom:calc(110px + var(--safe-bot))}
 <div class="infsec">
   <div class="sect">Время <em>отдыха</em></div>
   <div class="rg">
-    <div class="rrow"><div class="ri2" style="background:rgba(57,255,122,.07)">🏋️</div><div class="rt"><div class="rtn">Брусья и подтягивания</div><div class="rtd">Базовые с весом тела</div></div><div class="rtv">2:30–3:00</div></div>
-    <div class="rrow"><div class="ri2" style="background:rgba(0,212,255,.07)">💪</div><div class="rt"><div class="rtn">Базовые со штангой</div><div class="rtd">Жим лёжа, жим сидя, приседания</div></div><div class="rtv">2:00–2:30</div></div>
-    <div class="rrow"><div class="ri2" style="background:rgba(255,98,0,.07)">🎯</div><div class="rt"><div class="rtn">Изоляция</div><div class="rtd">Подъёмы, сгибания, тяга в тренажёре</div></div><div class="rtv">1:00–2:00</div></div>
-    <div class="rrow"><div class="ri2" style="background:rgba(200,255,0,.07)">⚡</div><div class="rt"><div class="rtn">Пресс и икры</div><div class="rtd">Восстанавливаются быстро</div></div><div class="rtv">0:45–1:00</div></div>
+    <div class="rrow"><div class="ri2" style="background:color-mix(in srgb,var(--mon) 7%,transparent)">🏋️</div><div class="rt"><div class="rtn">Брусья и подтягивания</div><div class="rtd">Базовые с весом тела</div></div><div class="rtv">2:30–3:00</div></div>
+    <div class="rrow"><div class="ri2" style="background:color-mix(in srgb,var(--wed) 7%,transparent)">💪</div><div class="rt"><div class="rtn">Базовые со штангой</div><div class="rtd">Жим лёжа, жим сидя, приседания</div></div><div class="rtv">2:00–2:30</div></div>
+    <div class="rrow"><div class="ri2" style="background:color-mix(in srgb,var(--fri) 7%,transparent)">🎯</div><div class="rt"><div class="rtn">Изоляция</div><div class="rtd">Подъёмы, сгибания, тяга в тренажёре</div></div><div class="rtv">1:00–2:00</div></div>
+    <div class="rrow"><div class="ri2" style="background:color-mix(in srgb,var(--gold) 7%,transparent)">⚡</div><div class="rt"><div class="rtn">Пресс и икры</div><div class="rtd">Восстанавливаются быстро</div></div><div class="rtv">0:45–1:00</div></div>
   </div>
   <div class="sect" style="margin-top:20px">Как <em>прогрессировать</em></div>
   <div class="pg">
     <div class="prow"><div class="prn">1</div><div class="prt">Дошёл до верхней границы во <b>всех подходах</b> → следующая тренировка с <b>бо́льшим весом</b></div></div>
     <div class="prow"><div class="prn">2</div><div class="prt">В зале вес растёт просто: <b>+2.5 кг</b> на штанге и <b>+1 пластина</b> в тренажёре, когда дошёл до верха диапазона</div></div>
     <div class="prow"><div class="prn">3</div><div class="prt">Три тренировки подряд без роста → <b>сними 10% веса</b> на неделю и вернись</div></div>
-    <div class="prow"><div class="prn">4</div><div class="prt">Веди <b>дневник</b> — вес и повторы после каждого подхода. Без этого рост невидим</div></div>
+    <div class="prow"><div class="prn">4</div><div class="prt">Вводи <b>вес и повторы</b> — приложение запомнит их и подскажет, когда пора прибавить</div></div>
   </div>
 </div>
 <div class="foot"><b>Белок 1.6–2г / кг · Сон 7–9 ч · Дневник тренировок</b></div>
@@ -902,9 +1002,7 @@ if (tg) {
   tg.ready();
   tg.expand();
   tg.disableVerticalSwipes?.();
-  try{ tg.setHeaderColor?.('#0A0A0A'); }catch(e){}
-  try{ tg.setBackgroundColor?.('#0A0A0A'); }catch(e){}
-  try{ tg.setBottomBarColor?.('#0A0A0A'); }catch(e){}
+  tgColors();
 }
 
 function haptic(type) {
@@ -929,13 +1027,13 @@ const tbmain= document.getElementById('tbmain');
 rfill.style.strokeDasharray = CIRC;
 rfill.style.strokeDashoffset = 0;
 
-let tTotal=0, tLeft=0, tPaused=false, tInt=null, dayColor='#39FF7A';
+let tTotal=0, tLeft=0, tPaused=false, tInt=null, dayColor='var(--mon)';
 
 // ─── SWITCH DAY ───
 function switchDay(day, btn) {
   haptic('light');
-  const colMap = {mon:'#39FF7A',wed:'#00D4FF',fri:'#FF6200'};
-  const rawCol = colMap[day]||'#39FF7A';
+  const colMap = {mon:'var(--mon)',wed:'var(--wed)',fri:'var(--fri)'};
+  const rawCol = colMap[day]||'var(--mon)';
   document.documentElement.style.setProperty('--dayc', rawCol);
   document.querySelectorAll('.daypanel').forEach(p=>p.classList.remove('active'));
   document.getElementById('dp-'+day).classList.add('active');
@@ -959,7 +1057,6 @@ function toggleWu(id) {
 // ─── CARD TOGGLE ───
 function toggleCard(hd) {
   const card = hd.closest('.excard');
-  if (card.classList.contains('done')) return;
   haptic('light');
   const panel = card.closest('.daypanel');
   const wasOpen = card.classList.contains('open');
@@ -977,12 +1074,18 @@ function buildTrackers() {
     const wrap = card.querySelector('.stdots');
     if (!wrap) return;
     wrap.innerHTML = '';
+    ensureLogUI(card);
     for (let i=1;i<=n;i++) {
       const d = document.createElement('div');
       d.className = 'stdot';
       d.innerHTML = `<span class="dotchk">✓</span><div class="dotn">${i}</div><div class="dotl">сет</div>`;
       d.addEventListener('click', e=>{ e.stopPropagation(); onSetTap(d, card); });
-      wrap.appendChild(d);
+      const col = document.createElement('div'); col.className = 'stcol';
+      const inp = document.createElement('input'); inp.className = 'rin'; inp.type = 'number';
+      inp.inputMode = 'numeric'; inp.min = 0; inp.max = 99; inp.placeholder = '—'; inp.setAttribute('enterkeyhint','done');
+      inp.addEventListener('click', e=>e.stopPropagation());
+      inp.addEventListener('input', ()=>onLogEdit(card));
+      col.appendChild(d); col.appendChild(inp); wrap.appendChild(col);
     }
   });
 }
@@ -1031,6 +1134,7 @@ function onSetTap(dot, card) {
 
 // ─── CARD DONE ───
 function markCardDone(card) {
+  commitLog(card);
   card.classList.add('done');
   card.classList.remove('open');
   const panel = card.closest('.daypanel');
@@ -1217,16 +1321,20 @@ function doReset(){
   closeTimer();
   document.getElementById('confov').classList.remove('show');
   document.querySelectorAll('.stdot').forEach(d=>d.classList.remove('ok'));
+  document.querySelectorAll('.rin').forEach(i=>{ i.value=''; });
+  document.querySelectorAll('.win').forEach(i=>{ i.value=''; delete i.dataset.touched; });
   document.querySelectorAll('.excard').forEach(c=>c.classList.remove('done','open'));
   document.querySelectorAll('.finbanner').forEach(b=>b.classList.remove('show'));
   try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  initLogs();
+  clearWu();
   updateProgress();
   document.querySelectorAll('.daypanel').forEach(p=>p.classList.remove('active'));
   document.getElementById('dp-mon').classList.add('active');
   document.querySelectorAll('.dtab').forEach(t=>t.classList.remove('active'));
   document.querySelector('.dtab').classList.add('active');
-  dayColor='#39FF7A';
-  document.documentElement.style.setProperty('--dayc','#39FF7A');
+  dayColor='var(--mon)';
+  document.documentElement.style.setProperty('--dayc','var(--mon)');
   document.getElementById('pf').style.background='var(--mon)';
   document.getElementById('pf').style.boxShadow='0 0 8px var(--mon)';
   updateProgress();
@@ -1241,7 +1349,9 @@ function saveState(){
     document.querySelectorAll('.excard[data-day]').forEach(c=>{
       s['c|'+c.dataset.day+'|'+c.dataset.name]={
         sets:[...c.querySelectorAll('.stdot')].map(d=>d.classList.contains('ok')),
-        done:c.classList.contains('done')
+        done:c.classList.contains('done'),
+        w:(c.querySelector('.win')||{}).value||'',
+        r:[...c.querySelectorAll('.rin')].map(i=>i.value)
       };
     });
     ['mon','wed','fri'].forEach(d=>{
@@ -1258,6 +1368,8 @@ function loadState(){
   document.querySelectorAll('.excard[data-day]').forEach(c=>{
     const sv=s['c|'+c.dataset.day+'|'+c.dataset.name]; if(!sv) return;
     c.querySelectorAll('.stdot').forEach((d,j)=>{ if(sv.sets?.[j]) d.classList.add('ok'); });
+    const wi=c.querySelector('.win'); if(wi&&sv.w){ wi.value=sv.w; wi.dataset.touched='1'; }
+    c.querySelectorAll('.rin').forEach((i,j)=>{ if(sv.r&&sv.r[j]) i.value=sv.r[j]; });
     if(sv.done){ c.classList.add('done'); c.classList.remove('open'); }
   });
   ['mon','wed','fri'].forEach(d=>{
@@ -1267,10 +1379,230 @@ function loadState(){
 }
 
 
+
+// ─── LOG v2: веса и повторы ───
+const LOG_KEY = 'workout_log_v1';
+let HIST = {};
+const CS = (tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9')) ? tg.CloudStorage : null;
+
+function loadHist(){ try{ HIST = JSON.parse(localStorage.getItem(LOG_KEY)) || {}; }catch(e){ HIST = {}; } }
+function saveHist(){ try{ localStorage.setItem(LOG_KEY, JSON.stringify(HIST)); }catch(e){} }
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function fmtD(s){ return s.slice(8,10)+'.'+s.slice(5,7); }
+function fmt(n){ return String(+(+n).toFixed(2)); }
+function num(v){ const x=parseFloat(String(v||'').replace(',','.')); return isNaN(x)?null:x; }
+
+function histBefore(id){ return (HIST[id]||[]).filter(x=>x.d!==todayStr()); }
+function lastEntry(id){ const h=histBefore(id); return h.length?h[h.length-1]:null; }
+function score(e){ return e.r.reduce((a,x)=>a+(x||0),0)*(e.w||1); }
+function isStalled(id){
+  const h=histBefore(id); if(h.length<4) return false;
+  const l=h.slice(-4);
+  if(l[3].w<l[2].w) return false;
+  return l.slice(1).every(e=>score(e)<=score(l[0]));
+}
+
+function suggest(card,e){
+  if(!e) return null;
+  const sets=+card.dataset.sets, top=+card.dataset.top, step=+card.dataset.step, mx=+card.dataset.max||0;
+  const r=e.r.slice(0,sets), w=e.w||0;
+  const allTop = r.length>=sets && r.every(x=>x!=null && x>=top);
+  if(allTop){
+    if(!step) return {kind:'up', w:w, text:'Все подходы на верхней границе — усложни упражнение (см. «Прогрессия»)'};
+    if(mx && w>=mx) return {kind:'up', w:w, text:'Верх диапазона при максимальном весе — усложни технику (см. «Прогрессия»)'};
+    const nw=fmt(w+step);
+    return {kind:'up', w:nw, text:'↑ Пора прибавить: '+nw+' кг'};
+  }
+  if(w>0 && step && isStalled(card.dataset.id)){
+    const dw=fmt(Math.max(0, Math.round(w*0.9/step)*step));
+    return {kind:'down', w:dw, text:'↓ Три тренировки без роста: сними до '+dw+' кг на неделю'};
+  }
+  return {kind:'keep', w:w, text:'Держи '+fmt(w)+' кг и дожимай до '+top+' повторов во всех подходах'};
+}
+
+function ensureLogUI(card){
+  const stw=card.querySelector('.stw'); if(!stw || stw.querySelector('.lg')) return;
+  const bw=card.dataset.bw==='1';
+  const label=card.dataset.wl || (bw ? 'Доп. вес, кг' : 'Рабочий вес, кг');
+  const lg=document.createElement('div'); lg.className='lg';
+  lg.innerHTML='<div class="lglast"></div><div class="lgsug"></div>'
+    +'<div class="lgw"><div class="lgl">'+label+'</div><div class="lgs">'
+    +'<button type="button" class="lgb" data-d="-1">−</button>'
+    +'<input class="win" type="text" inputmode="decimal" placeholder="0" enterkeyhint="done">'
+    +'<button type="button" class="lgb" data-d="1">+</button></div></div>'
+    +'<input class="note" type="text" maxlength="80" placeholder="Заметка: сиденье, хват, высота…" enterkeyhint="done">';
+  stw.insertBefore(lg, stw.querySelector('.stdots'));
+  const wi=lg.querySelector('.win');
+  wi.addEventListener('input', ()=>{ wi.dataset.touched='1'; onLogEdit(card); });
+  lg.querySelectorAll('.lgb').forEach(b=>b.addEventListener('click', e=>{
+    e.stopPropagation(); haptic('light');
+    const step=+card.dataset.step || 2.5;
+    let v=num(wi.value); if(v==null) v=0;
+    v=Math.max(0, Math.round((v+(+b.dataset.d)*step)*100)/100);
+    wi.value=fmt(v); wi.dataset.touched='1'; onLogEdit(card);
+  }));
+  const ni=lg.querySelector('.note');
+  ni.value=NOTES[card.dataset.id]||'';
+  ni.addEventListener('input', ()=>{ NOTES[card.dataset.id]=ni.value; saveNotes(); });
+}
+
+function renderLog(card){
+  const id=card.dataset.id; if(!id) return;
+  const bw=card.dataset.bw==='1';
+  const e=lastEntry(id), s=suggest(card,e);
+  const last=card.querySelector('.lglast'), sug=card.querySelector('.lgsug'), wi=card.querySelector('.win');
+  if(!last||!sug||!wi) return;
+  if(e) last.textContent='Прошлый раз ('+fmtD(e.d)+'): '+(e.w?fmt(e.w)+' кг':(bw?'без доп. веса':'—'))+' × '+e.r.map(x=>x==null?'—':x).join(' / ');
+  else last.textContent='Пока пусто. Впиши вес и повторы — дальше приложение будет подсказывать';
+  sug.textContent=s?s.text:''; sug.className='lgsug'+(s?' '+s.kind:'');
+  card.querySelectorAll('.rin').forEach((i,j)=>{ i.placeholder=(e&&e.r[j]!=null)?String(e.r[j]):'—'; });
+  wi.placeholder=e?fmt(e.w):'0';
+  if(!wi.dataset.touched){ wi.value = s ? fmt(s.w) : (bw ? '0' : ''); }
+}
+function initLogs(){ document.querySelectorAll('.excard[data-id]').forEach(renderLog); }
+
+function onLogEdit(card){ saveState(); if(card.classList.contains('done')) commitLog(card); }
+
+function commitLog(card){
+  const id=card.dataset.id; if(!id) return;
+  const bw=card.dataset.bw==='1';
+  const wi=card.querySelector('.win');
+  let w=wi?num(wi.value):null;
+  if(w==null){ if(!bw) return; w=0; }
+  const r=[...card.querySelectorAll('.rin')].map(i=>i.value===''?null:parseInt(i.value,10));
+  if(r.every(x=>x==null)) return;
+  const entry={d:todayStr(), w:w, r:r};
+  const h=HIST[id]=HIST[id]||[];
+  if(h.length && h[h.length-1].d===entry.d) h[h.length-1]=entry; else h.push(entry);
+  if(h.length>60) h.splice(0,h.length-60);
+  saveHist(); cloudPush(id);
+}
+
+// ─── заметки к упражнениям (настройки тренажёра) ───
+const NOTES_KEY='workout_notes_v1';
+let NOTES={};
+function loadNotes(){ try{ NOTES=JSON.parse(localStorage.getItem(NOTES_KEY))||{}; }catch(e){ NOTES={}; } }
+function saveNotes(){ try{ localStorage.setItem(NOTES_KEY, JSON.stringify(NOTES)); }catch(e){} }
+
+// ─── разминка: галочки на сегодня ───
+const WU_KEY='workout_wu_v1';
+function saveWu(){ try{ localStorage.setItem(WU_KEY, JSON.stringify({d:todayStr(), k:[...document.querySelectorAll('.wustep.done')].map(e=>e.dataset.k)})); }catch(e){} }
+function refreshWu(){
+  document.querySelectorAll('.wu').forEach(w=>{
+    const steps=[...w.querySelectorAll('.wustep')];
+    steps.forEach((s,i)=>{ s.querySelector('.wun').textContent = s.classList.contains('done') ? '✓' : String(i+1); });
+    const sub=w.querySelector('.wu-sub'); if(!sub.dataset.o) sub.dataset.o=sub.textContent;
+    const all=steps.length>0 && steps.every(s=>s.classList.contains('done'));
+    sub.textContent = all ? 'Готово ✓' : sub.dataset.o;
+  });
+}
+function tickWu(el){ haptic('light'); el.classList.toggle('done'); refreshWu(); saveWu(); }
+function loadWu(){
+  try{ const o=JSON.parse(localStorage.getItem(WU_KEY)); if(o && o.d===todayStr()) (o.k||[]).forEach(k=>{ const e=document.querySelector('.wustep[data-k="'+k+'"]'); if(e) e.classList.add('done'); }); }catch(e){}
+  refreshWu();
+}
+function clearWu(){ document.querySelectorAll('.wustep.done').forEach(e=>e.classList.remove('done')); refreshWu(); try{ localStorage.removeItem(WU_KEY); }catch(e){} }
+
+// ─── таймер: +15 секунд ───
+function timerAdd(s){
+  if(!tTotal || tDone) return;
+  if(tPaused){ tLeft+=s; } else { tEnd+=s*1000; tLeft=Math.max(0,Math.ceil((tEnd-Date.now())/1000)); }
+  tTotal+=s; updateRing(); haptic('light');
+}
+
+// ─── темы ───
+const THEMES=['light','dark'];
+const THEME_NAMES={light:'Светлая', dark:'Тёмная'};
+function tgColors(){
+  if(!tg) return;
+  const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  try{ tg.setHeaderColor && tg.setHeaderColor(bg); }catch(e){}
+  try{ tg.setBackgroundColor && tg.setBackgroundColor(bg); }catch(e){}
+  try{ tg.setBottomBarColor && tg.setBottomBarColor(bg); }catch(e){}
+}
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  try{ localStorage.setItem('workout_theme', t); }catch(e){}
+  tgColors();
+}
+function cycleTheme(){
+  let i=THEMES.indexOf(document.documentElement.getAttribute('data-theme')); if(i<0) i=0;
+  const nx=THEMES[(i+1)%THEMES.length];
+  applyTheme(nx); haptic('light'); toast('Тема: '+THEME_NAMES[nx]);
+}
+
+// ─── копия истории в Telegram CloudStorage ───
+function cloudPush(id){
+  if(!CS) return;
+  try{ CS.setItem('h_'+id, JSON.stringify((HIST[id]||[]).slice(-24)), function(){}); }catch(e){}
+}
+function cloudPull(){
+  if(!CS) return;
+  const ids=[...document.querySelectorAll('.excard[data-id]')].map(c=>c.dataset.id);
+  try{
+    CS.getItems(ids.map(i=>'h_'+i), function(err, vals){
+      if(err||!vals) return;
+      let changed=false;
+      ids.forEach(i=>{
+        try{
+          const remote=JSON.parse(vals['h_'+i]||'null'); if(!Array.isArray(remote)) return;
+          const local=HIST[i]||[]; const map={};
+          remote.concat(local).forEach(e=>{ map[e.d]=e; });
+          const merged=Object.keys(map).sort().map(k=>map[k]);
+          if(JSON.stringify(merged)!==JSON.stringify(local)){ HIST[i]=merged; changed=true; }
+        }catch(e){}
+      });
+      if(changed){ saveHist(); initLogs(); }
+    });
+  }catch(e){}
+}
+
+// ─── экспорт итогов ───
+function buildExport(){
+  const d=new Date();
+  const out=['Итоги тренировок на '+String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()];
+  const names={mon:'Пн · Толчок', wed:'Ср · Тяга', fri:'Пт · Ноги'};
+  let any=false;
+  ['mon','wed','fri'].forEach(day=>{
+    const lines=[];
+    document.querySelectorAll('#dp-'+day+' .excard[data-id]').forEach(c=>{
+      const hh=(HIST[c.dataset.id]||[]).slice(-5); if(!hh.length) return;
+      any=true;
+      lines.push(c.dataset.name+' ('+c.dataset.sets+'×'+c.dataset.range+'): '+hh.map(e=>fmtD(e.d)+' '+(e.w?fmt(e.w)+'кг':'без веса')+' '+e.r.map(x=>x==null?'-':x).join('/')).join(' | '));
+    });
+    if(lines.length){ out.push('', names[day]); lines.forEach(l=>out.push(l)); }
+  });
+  if(!any) out.push('', 'История пока пустая');
+  out.push('', 'Мой вес: __ кг. Сон, питание, что болит: __');
+  return out.join('\n');
+}
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function exportLog(){
+  haptic('medium');
+  const text=buildExport();
+  const ok=()=>toast('Скопировано. Вставь в чат с Claude');
+  const manual=()=>{ document.getElementById('exptxt').value=text; document.getElementById('expov').classList.add('show'); };
+  const legacy=()=>{
+    const ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta); ta.select(); let done=false;
+    try{ done=document.execCommand('copy'); }catch(e){}
+    ta.remove(); done?ok():manual();
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, legacy); else legacy();
+}
+
 // ─── INIT ───
+loadHist();
+loadNotes();
 buildTrackers();
 loadState();
+initLogs();
+loadWu();
 updateProgress();
+cloudPull();
 (function openFirstUnfinishedDay(){
   for (const d of ['mon','wed','fri']) {
     const dots=document.querySelectorAll('#dp-'+d+' .stdot');
@@ -1282,7 +1614,7 @@ updateProgress();
   }
 })();
 // Apply initial color
-document.documentElement.style.setProperty('--dayc', '#39FF7A');
+document.documentElement.style.setProperty('--dayc', 'var(--mon)');
 </script>
 </body>
 </html>
