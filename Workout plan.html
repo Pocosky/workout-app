@@ -16,8 +16,8 @@
 :root{
   --bg:#E9EBEF;--s1:#FFFFFF;--s2:#F3F4F7;--s3:#E4E7ED;
   --b1:#D9DDE4;--b2:#C3C9D3;--ink:#101114;--sh:3px 3px 0 var(--ink);
-  --text:#101114;--sub:#7A8190;--sub2:#555C6A;--body:#383D49;--faint:#B7BDC8;
-  --mon:#F2480A;--wed:#2F5BFF;--fri:#008F5D;--gold:#101114;--bad:#D62839;
+  --text:#101114;--sub:#5F6777;--sub2:#4C5261;--body:#383D49;--faint:#7D8596;
+  --mon:#D63B00;--wed:#2A52F0;--fri:#007A4F;--gold:#101114;--bad:#C62033;
   --on:#FFFFFF;--btn:#101114;--onbtn:#FFFFFF;--cta:#101114;
   --fd:'Onest','Segoe UI',system-ui,sans-serif;--fb:'Onest','Segoe UI',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;
   --fh:'Unbounded','Onest','Segoe UI',system-ui,sans-serif;
@@ -28,11 +28,11 @@
   color-scheme:light;
 }
 html[data-theme="dark"]{
-  --bg:#0F1012;--s1:#17181B;--s2:#1D1F23;--s3:#25272C;
-  --b1:#2A2D33;--b2:#383C44;--ink:#7C8390;--sh:none;
-  --text:#F2F3F5;--sub:#7F8694;--sub2:#A3AAB8;--body:#B8BECA;--faint:#4A4F5A;
-  --mon:#FF7A45;--wed:#6C93FF;--fri:#34D399;--gold:#ECEEF2;--bad:#FF6B6B;
-  --on:#0F1012;--btn:#ECEEF2;--onbtn:#0F1012;--cta:#ECEEF2;
+  --bg:#0B0C10;--s1:#13151B;--s2:#1A1D25;--s3:#242834;
+  --b1:#2B303C;--b2:#3C4354;--ink:#D3D8E3;--sh:3px 3px 0 var(--dayc);
+  --text:#F5F6FA;--sub:#9099AC;--sub2:#B7BECC;--body:#C9CFDB;--faint:#6F778A;
+  --mon:#FF8A3D;--wed:#6C9BFF;--fri:#3DDC97;--gold:#E6E9F0;--bad:#FF6B6B;
+  --on:#0B0C10;--btn:#E6E9F0;--onbtn:#0B0C10;--cta:#E6E9F0;
   color-scheme:dark;
 }
 html,body{height:100%;overscroll-behavior:none}
@@ -430,6 +430,17 @@ body{font-family:var(--fb)}
 .lt{flex:1;min-width:0}
 .resetnote{color:var(--sub2)}
 .tb,.eb{align-self:flex-start;flex-shrink:0;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-top:3px}
+/* v8: режим зал/дом, мелочи */
+.mseg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--s1);flex-shrink:0}
+.mb{border:none;background:transparent;color:var(--text);font-family:var(--fh);font-weight:800;font-size:12px;letter-spacing:0;padding:0 13px;height:34px;cursor:pointer}
+.mb+.mb{border-left:2px solid var(--ink)}
+.mb.on{background:var(--dayc);color:var(--on)}
+.hchip-home{background:var(--c);color:var(--on);border-color:var(--ink)}
+.homenote{margin:0 12px 12px;padding:10px 12px;border:2px dashed var(--b2);border-radius:12px;color:var(--sub2);font-size:12.5px;line-height:1.5}
+.homenote b{color:var(--text)}
+.eb{background:var(--bad);color:var(--on)}
+.sthint{color:var(--sub2)}
+.sect em{color:var(--text);font-style:normal;box-shadow:inset 0 -0.38em 0 color-mix(in srgb,var(--dayc) 45%,transparent)}
 </style>
 </head>
 <body>
@@ -496,7 +507,7 @@ body{font-family:var(--fb)}
 <!-- TOPBAR -->
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="logo" id="logo">Трен<em>аж</em></div>
+    <div class="mseg" role="group"><button class="mb" data-m="gym" onclick="setMode('gym')">Зал</button><button class="mb" data-m="home" onclick="setMode('home')">Дом</button></div>
     <div class="pw"><div class="pb"><div class="pf" id="pf" style="width:0%"></div></div><div class="pl" id="pl">0 / 0 подходов</div></div>
     <button class="thbtn" onclick="cycleTheme()" aria-label="Сменить тему"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div>
@@ -508,11 +519,11 @@ body{font-family:var(--fb)}
 </div>
 
 <!-- ══════════════ ПОНЕДЕЛЬНИК ══════════════ -->
-<div class="daypanel active" id="dp-mon" style="--c:var(--mon)">
+<div class="daypanel active" id="dp-mon" data-day="mon" data-mode="gym" style="--c:var(--mon)">
   <div class="hero">
     <div class="hs-d">Понедельник</div>
     <div class="hs-m">
-      <div class="hs-f">Грудь · Плечи · Трицепс · Пресс</div>
+      <div class="hs-f">Грудь · Плечи · Трицепс</div>
       <div class="hs-chips"><div class="hchip">6 упр.</div><div class="hchip">17 подх.</div><div class="hchip">~45 мин</div></div>
     </div>
   </div>
@@ -557,7 +568,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Вес уходит на спину — ступни не на носках, ягодицы не отрываются от скамьи</span></li>
           <li><span class="eb">!</span><span class="lt">Отскок от груди — теряется нагрузка и растёт риск травмы</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">10 повторов во всех подходах → <b>+2.5 кг</b> на следующей тренировке. Не получилось — останься на весе ещё раз</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">10 повторов во всех подходах → <b>+2.5 кг</b> на следующей тренировке. Не получилось — останься на весе ещё раз</span></div></div>
       </div></div>
     </div>
 
@@ -581,7 +592,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Жим из-за головы — только перед лицом, иначе страдают шея и плечи</span></li>
           <li><span class="eb">!</span><span class="lt">Помогаешь корпусом или ногами — вес слишком тяжёлый</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">12 повторов во всех подходах → <b>+2.5 кг</b> (мелкие блины 1.25 по бокам)</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">12 повторов во всех подходах → <b>+2.5 кг</b> (мелкие блины 1.25 по бокам)</span></div></div>
       </div></div>
     </div>
 
@@ -604,19 +615,19 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Тело вертикально — нагрузка идёт в трицепс, не грудь</span></li>
           <li><span class="eb">!</span><span class="lt">Локти сильно в стороны — перегруз плечевого сустава</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">10 повт во всех подходах → добавляй вес: <b>блин на поясе</b> (пояс для брусьев) или гантель между колен</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">10 повт во всех подходах → добавляй вес: <b>блин на поясе</b> (пояс для брусьев) или гантель между колен</span></div></div>
       </div></div>
     </div>
 
-<div class="excard" data-sets="2" data-rest="60" data-day="mon" data-name="Кроссовер снизу вверх" data-id="mon-fly" data-top="15" data-step="2.5" data-range="12-15">
-      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">04</div><div class="exmain"><div class="extit">Разведения на кроссовере снизу вверх</div><div class="exmus">Верх груди</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
-      <div class="exstats"><div class="exstat"><div class="sv">2</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">12→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+<div class="excard" data-sets="2" data-rest="60" data-day="mon" data-name="Бабочка" data-id="mon-pecdeck" data-top="15" data-step="2.5" data-range="10-15">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">04</div><div class="exmain"><div class="extit">Сведение рук в бабочке</div><div class="exmus">Грудь</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">2</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
       <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
-        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Оба блока внизу, на концах одинарные ручки. Встань по центру, корпус чуть вперёд, одна нога впереди для устойчивости. Руки вдоль корпуса, локти <b>слегка согнуты</b> — этот угол не меняется весь подход</span></li><li><span class="sd">2</span><span class="lt">Выводи руки дугой вперёд и вверх, пока кисти не сойдутся на уровне подбородка. Пауза <b>1 сек</b>, грудь сжата</span></li><li><span class="sd">3</span><span class="lt">Возвращай руки <b>3 сек</b> до растяжки груди, без рывка в нижней точке</span></li></ul></div>
-        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Верх груди лучше всего включается, когда руки идут <b>снизу вверх</b>. Жим лёжа и брусья грузят его слабее</span></li><li><span class="tb">✓</span><span class="lt">Вес лёгкий или средний: нужно чувствовать грудь, а не плечи</span></li><li><span class="tb">✓</span><span class="lt">Кроссовер занят — разведения гантелей лёжа на скамье (она как раз свободна после жима), те же 2×12→15. Заняты оба — пропусти, план от этого не ломается</span></li></ul></div>
-        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Руки сгибаются и разгибаются — получается жим, а не разведение. Угол в локтях не меняется</span></li><li><span class="eb">!</span><span class="lt">Плечи лезут к ушам — опусти их вниз, грудь раскрыта</span></li><li><span class="eb">!</span><span class="lt">Раскачка корпусом — вес слишком тяжёлый</span></li></ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</div></div>
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Подгони сиденье так, чтобы ручки были на уровне середины груди, локти чуть ниже плеч. Спина прижата, лопатки сведены и опущены вниз — они <b>не двигаются</b> весь подход</span></li><li><span class="sd">2</span><span class="lt">Сводишь руки перед грудью почти до касания. Пауза <b>1 сек</b>, грудь сжата, локти чуть согнуты</span></li><li><span class="sd">3</span><span class="lt">Возвращай <b>3 сек</b> до растяжки груди, не заводя руки за линию плеч</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Вес такой, чтобы 15 повторов были чистыми: это изоляция, а не сила</span></li><li><span class="tb">✓</span><span class="lt">Дальше точки растяжки не уходи — передняя часть плеча перегружается</span></li><li><span class="tb">✓</span><span class="lt">Бабочка занята — разведения на кроссовере: блоки внизу, руки по дуге вверх, те же 2×10→15. Заняты оба — пропусти, план не сломается</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Плечи лезут к ушам — опусти их вниз и держи</span></li><li><span class="eb">!</span><span class="lt">Лопатки разведены, плечи подались вперёд — нагрузка уходит с груди на плечо</span></li><li><span class="eb">!</span><span class="lt">Отскок в раскрытой позиции — вес слишком тяжёлый, контролируй возврат</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</span></div></div>
       </div></div>
     </div>
 
@@ -638,7 +649,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Выше параллели — перегруз надостной мышцы плеча</span></li>
           <li><span class="eb">!</span><span class="lt">Рывки и раскачка корпуса — трапеция перехватывает нагрузку</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повт → <b>+1–2 кг</b> или пауза 2 сек вверху</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повт → <b>+1–2 кг</b> или пауза 2 сек вверху</span></div></div>
       </div></div>
     </div>
 
@@ -662,7 +673,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Раскачка корпусом и прогиб поясницы — вес слишком тяжёлый</span></li>
           <li><span class="eb">!</span><span class="lt">Боль в локте — снижай вес сразу, не терпи</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</span></div></div>
       </div></div>
     </div>
 
@@ -670,12 +681,106 @@ body{font-family:var(--fb)}
   </div>
 </div>
 
+<div class="daypanel" id="dp-mon-h" data-day="mon" data-mode="home" style="--c:var(--mon)">
+  <div class="hero"><div class="hs-d">Понедельник</div><div class="hs-m"><div class="hs-f">Грудь · Плечи · Трицепс</div><div class="hs-chips"><div class="hchip">5 упр.</div><div class="hchip">17 подх.</div><div class="hchip">~45 мин</div><div class="hchip hchip-home">🏠 дом</div></div></div></div>
+  <div class="wu" id="wu-mon-h">
+    <div class="wu-hd" onclick="toggleWu('wu-mon-h')">
+      <div class="wu-ico">🔥</div>
+      <div class="wu-info"><div class="wu-tit">Разминка</div><div class="wu-sub">6 мин · без оборудования</div></div>
+      <div class="wu-arr">▾</div>
+    </div>
+    <div class="wu-body"><div class="wu-inner">
+      <div class="wustep" data-k="mon-h-1" onclick="tickWu(this)"><div class="wun">1</div><div class="wut"><b>Пульс вверх, 2 мин</b> — быстрый шаг на месте или прыжки «звёздочка». Цель: стало тепло, дыхание чуть чаще</div></div><div class="wustep" data-k="mon-h-2" onclick="tickWu(this)"><div class="wun">2</div><div class="wut"><b>Круги руками</b> — по 10 вперёд и назад, каждый круг больше предыдущего</div></div><div class="wustep" data-k="mon-h-3" onclick="tickWu(this)"><div class="wun">3</div><div class="wut"><b>Раскрытие груди</b> — руки широко в стороны, затем обними себя. 12 раз плавно, без рывков</div></div><div class="wustep" data-k="mon-h-4" onclick="tickWu(this)"><div class="wun">4</div><div class="wut"><b>Отжимания с пола</b> — 2 × 8, вниз 3 сек. Без усталости</div></div><div class="wustep" data-k="mon-h-5" onclick="tickWu(this)"><div class="wun">5</div><div class="wut"><b>Кисти</b> — круги кистями по 10 в каждую сторону: они держат вес на брусьях и в отжиманиях</div></div>
+      <div class="wunote"><b>Перед брусьями:</b> один лёгкий подход на 5 повторов без рюкзака. Он в план не считается</div>
+    </div></div>
+  </div>
+  <div class="homenote"><b>Груз:</b> рюкзак с бутылками воды (1 л = 1 кг) или книгами, лямки затянуты. Вес пиши в поле «Рюкзак». Гантели по 15 кг не прибавишь, поэтому растут темп и паузы: опускание 3–4 сек.</div>
+  <div class="finbanner" id="fin-mon-h"><div class="fbt">💪 Понедельник закрыт!</div><div class="fbs">Грудь, плечи и трицепс поработали на совесть</div></div>
+  <div class="exlist" id="list-mon-h">
+<div class="excard" data-sets="4" data-rest="150" data-day="mon-h" data-name="Брусья с наклоном" data-id="h-mon-dips" data-wl="Рюкзак, кг" data-top="10" data-step="2.5" data-range="6-10" data-bw="1">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">01</div><div class="exmain"><div class="extit">Брусья с наклоном</div><div class="exmus">Грудь + Трицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">6→10</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:30</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps">
+          <li><span class="sd">1</span><span class="lt">Наклон тела вперёд <b>30–45°</b> — чем больше наклон, тем больше грудь. Ноги скрещены позади</span></li>
+          <li><span class="sd">2</span><span class="lt">Опускайся медленно <b>2–3 сек</b> до тех пор пока плечи не окажутся чуть ниже локтей</span></li>
+          <li><span class="sd">3</span><span class="lt">Мощно выжимай вверх, <b>не распрямляй</b> руки до конца — держи напряжение в груди</span></li>
+          <li><span class="sd">4</span><span class="lt">Локти ~<b>45°</b> к корпусу. Выдох вверх, вдох вниз</span></li>
+        </ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
+          <li><span class="tb">✓</span><span class="lt">Представь что хочешь свести руки впереди — включает грудь сильнее</span></li>
+          <li><span class="tb">✓</span><span class="lt">При дискомфорте в плечах — стоп до точки боли</span></li>
+        </ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
+          <li><span class="eb">!</span><span class="lt">Тело вертикально — нагрузка идёт в трицепс, не грудь</span></li>
+          <li><span class="eb">!</span><span class="lt">Локти сильно в стороны — перегруз плечевого сустава</span></li>
+        </ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">10 повторов во всех подходах → <b>рюкзак с грузом</b> за спиной (+2.5–5 кг за шаг), потом гантель 15 кг между стопами</span></div></div>
+      </div></div>
+    </div>
+
+<div class="excard" data-sets="3" data-rest="105" data-day="mon-h" data-name="Отжимания с ногами на возвышении" data-id="h-mon-pushup" data-top="15" data-step="2.5" data-range="8-15" data-bw="1" data-wl="Рюкзак, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">02</div><div class="exmain"><div class="extit">Отжимания с ногами на возвышении</div><div class="exmus">Грудь + Трицепс + Передняя дельта</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:45</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Упор лёжа: ладони чуть шире плеч, пальцы вперёд. Стопы на стуле или диване (высота 30–45 см). Тело — прямая линия от затылка до пяток, пресс и ягодицы напряжены</span></li><li><span class="sd">2</span><span class="lt">Опускайся <b>3 сек</b>, локти ~45° к корпусу, пока грудь почти не коснётся пола. Пауза <b>1 сек</b> внизу</span></li><li><span class="sd">3</span><span class="lt">Выжимай вверх до полного выпрямления рук, плечи от ушей не поднимай</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Это замена жиму лёжа: с ногами на возвышении нагрузка примерно как со штангой 45–50 кг</span></li><li><span class="tb">✓</span><span class="lt">Если гантели шестигранные, можно упираться в них кистями: растяжение груди глубже (запястья ровные)</span></li><li><span class="tb">✓</span><span class="lt">Дошёл до верха диапазона — добавь рюкзак на спину или подними ноги выше</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Поясница провисает — напряги пресс и ягодицы, иначе нагрузка уходит с груди</span></li><li><span class="eb">!</span><span class="lt">Локти широко в стороны — перегруз плеч, держи ~45°</span></li><li><span class="eb">!</span><span class="lt">Короткая амплитуда: грудь не доходит до пола, мышца не растягивается</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>рюкзак +5 кг</b> на спину или ноги выше (стул → спинка дивана)</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="3" data-rest="120" data-day="mon-h" data-name="Жим гантелей над головой" data-id="h-mon-press" data-top="12" data-step="0" data-range="8-12" data-wl="Одна гантель, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">03</div><div class="exmain"><div class="extit">Жим гантелей над головой</div><div class="exmus">Плечи + Трицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→12</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Сядь на стул со спинкой (или встань, ноги на ширине плеч). Гантели у плеч, ладони вперёд. Пресс напряжён, поясница не прогибается</span></li><li><span class="sd">2</span><span class="lt">Выжимай обе гантели вверх, пока руки почти не выпрямятся. Пауза <b>1 сек</b></span></li><li><span class="sd">3</span><span class="lt">Опускай <b>3 сек</b> до уровня ушей, локти чуть ниже плеч</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Две гантели по 15 кг дают примерно столько же, сколько твой жим сидя в зале. Рабочая зона 8–12 при медленном опускании</span></li><li><span class="tb">✓</span><span class="lt">На стуле со спинкой меньше соблазна помогать корпусом</span></li><li><span class="tb">✓</span><span class="lt">Гантели фиксированные: когда 12 стало легко, замедляй опускание, а не гонись за весом</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Прогиб в пояснице — жмёт корпус, а не плечи</span></li><li><span class="eb">!</span><span class="lt">Локти далеко назад за линию корпуса — перегруз плечевого сустава</span></li><li><span class="eb">!</span><span class="lt">Стук гантелей наверху — теряется напряжение, остановись чуть раньше</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">12 повторов во всех подходах → <b>опускание 4 сек</b> и пауза 1 сек внизу, потом отжимания уголком с ногами на стуле</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="4" data-rest="60" data-day="mon-h" data-name="Подъём в стороны" data-id="h-mon-lateral" data-top="15" data-step="0" data-range="10-15" data-wl="Одна гантель, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">04</div><div class="exmain"><div class="extit">Подъёмы гантелей в стороны с согнутыми локтями</div><div class="exmus">Средняя дельта</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Встань, ноги на ширине плеч, гантели по бокам, локти согнуты ~90° и остаются такими весь подход. Корпус чуть вперёд (10–15°)</span></li><li><span class="sd">2</span><span class="lt">Поднимай локти в стороны до уровня плеч, не выше. Гантели идут на уровне локтей. Пауза <b>1 сек</b></span></li><li><span class="sd">3</span><span class="lt">Опускай <b>3 сек</b>, не бросая гантели</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Согнутые локти укорачивают рычаг, поэтому 15 кг подходят для боковой дельты (в зале ты делаешь это с лёгкими гантелями на почти прямых руках)</span></li><li><span class="tb">✓</span><span class="lt">Не раскачивайся: если приходится подкидывать корпусом, замедли темп</span></li><li><span class="tb">✓</span><span class="lt">Последние повторы должны быть тяжёлыми: оставляй 1–2 в запасе</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Рывки и раскачка корпусом — трапеция перехватывает нагрузку</span></li><li><span class="eb">!</span><span class="lt">Гантели выше уровня плеч — перегруз надостной мышцы</span></li><li><span class="eb">!</span><span class="lt">Плечи едут к ушам — опусти их вниз и держи</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>пауза 2 сек вверху</b> и опускание 4 сек (гантели фиксированные)</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="3" data-rest="60" data-day="mon-h" data-name="Разгибание над головой с гантелью" data-id="h-mon-ohtri" data-top="15" data-step="0" data-range="10-15" data-wl="Гантель, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">05</div><div class="exmain"><div class="extit">Разгибание над головой с гантелью</div><div class="exmus">Трицепс (длинная головка)</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Сядь на стул со спинкой или встань. Возьми одну гантель двумя руками за верхний блин (ладони снизу под ним) и подними над головой, руки почти прямые</span></li><li><span class="sd">2</span><span class="lt">Согни локти и опусти гантель за голову <b>3 сек</b>: предплечья вертикально, локти смотрят вперёд и прижаты к голове</span></li><li><span class="sd">3</span><span class="lt">Разогни руки вверх до выпрямления, пауза <b>1 сек</b>. Двигаются только предплечья</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Длинная головка трицепса лучше всего растёт, когда рука поднята над головой. Жимы и брусья её грузят слабее</span></li><li><span class="tb">✓</span><span class="lt">Не хватает веса для отказа — замедли опускание до 4–5 сек</span></li><li><span class="tb">✓</span><span class="lt">Пресс напряжён, поясница не прогибается</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Локти разъезжаются в стороны — нагрузка уходит с трицепса</span></li><li><span class="eb">!</span><span class="lt">Корпус откидывается назад — включается поясница</span></li><li><span class="eb">!</span><span class="lt">Гантель падает в нижней точке — контролируй, не расслабляй локти</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>опускание 5 сек</b> и пауза 2 сек внизу</span></div></div>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+
 <!-- ══════════════ СРЕДА ══════════════ -->
-<div class="daypanel" id="dp-wed" style="--c:var(--wed)">
+<div class="daypanel" id="dp-wed" data-day="wed" data-mode="gym" style="--c:var(--wed)">
   <div class="hero">
     <div class="hs-d">Среда</div>
     <div class="hs-m">
-      <div class="hs-f">Спина · Бицепс · Дельты</div>
+      <div class="hs-f">Спина · Бицепс · Задняя дельта · Пресс</div>
       <div class="hs-chips"><div class="hchip">5 упр.</div><div class="hchip">17 подх.</div><div class="hchip">~45 мин</div></div>
     </div>
   </div>
@@ -703,9 +808,9 @@ body{font-family:var(--fb)}
       <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl" style="color:var(--wed)">Техника</div><ul class="steps">
-          <li><span class="sd" style="background:color-mix(in srgb,var(--wed) 10%,transparent);border-color:color-mix(in srgb,var(--wed) 25%,transparent);color:var(--wed)">1</span>Хват шире плеч, ладони от себя. <b>Полный разгиб</b> рук внизу — обязательно</li>
-          <li><span class="sd" style="background:color-mix(in srgb,var(--wed) 10%,transparent);border-color:color-mix(in srgb,var(--wed) 25%,transparent);color:var(--wed)">2</span>Думай: «привожу локти к карманам». Тяни <b>грудь к перекладине</b>, слегка прогибаясь</li>
-          <li><span class="sd" style="background:color-mix(in srgb,var(--wed) 10%,transparent);border-color:color-mix(in srgb,var(--wed) 25%,transparent);color:var(--wed)">3</span>Пауза <b>1 сек</b> вверху, сожми лопатки. Опускайся <b>3 сек</b> до полного разгиба</li>
+          <li><span class="sd">1</span><span class="lt">Хват шире плеч, ладони от себя. <b>Полный разгиб</b> рук внизу — обязательно</span></li>
+          <li><span class="sd">2</span><span class="lt">Думай: «привожу локти к карманам». Тяни <b>грудь к перекладине</b>, слегка прогибаясь</span></li>
+          <li><span class="sd">3</span><span class="lt">Пауза <b>1 сек</b> вверху, сожми лопатки. Опускайся <b>3 сек</b> до полного разгиба</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
           <li><span class="tb">✓</span><span class="lt">Подъём делай быстро, опускание — 3 сек. Так развиваются и сила, и скорость тяги, отдельные взрывные подходы не нужны</span></li>
@@ -715,7 +820,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Подбородок тянется к турнику — работает шея, не спина</span></li>
           <li><span class="eb">!</span><span class="lt">Срезание амплитуды внизу — нет роста широчайших</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl" style="color:var(--wed)">Прогрессия</div><div class="pp" style="background:color-mix(in srgb,var(--wed) 5%,transparent);border-color:color-mix(in srgb,var(--wed) 15%,transparent)">10 повторов во всех подходах → <b>пояс с блином</b> или пауза 3 сек вверху</div></div>
+        <div class="blk"><div class="blbl" style="color:var(--wed)">Прогрессия</div><div class="pp"><span class="lt">10 повторов во всех подходах → <b>пояс с блином</b> или пауза 3 сек вверху</span></div></div>
       </div></div>
     </div>
 
@@ -739,7 +844,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Плечи поднимаются к ушам — опусти их вниз перед каждым повтором</span></li>
           <li><span class="eb">!</span><span class="lt">Срезаешь амплитуду на растяжке — спина растёт хуже</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">12 повторов во всех подходах → <b>+2.5–5 кг</b> (следующий блин)</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">12 повторов во всех подходах → <b>+2.5–5 кг</b> (следующий блин)</span></div></div>
       </div></div>
     </div>
 
@@ -763,7 +868,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Раскачка корпусом и отрыв груди от подушки</span></li>
           <li><span class="eb">!</span><span class="lt">Сводишь лопатки в начале движения — тогда работает спина, а не дельта</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</span></div></div>
       </div></div>
     </div>
 
@@ -787,7 +892,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Бросаешь вес вниз — теряешь половину работы и грузишь сухожилия локтя</span></li>
           <li><span class="eb">!</span><span class="lt">Слишком тяжёлый вес — локти не любят рывков</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+2.5 кг</b> (следующая пластина на стеке)</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>+2.5 кг</b> (следующая пластина на стеке)</span></div></div>
       </div></div>
     </div>
 
@@ -812,7 +917,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Плечи уходят к ушам, локти съезжают с подушек — держи плечи вниз</span></li>
           <li><span class="eb">!</span><span class="lt">Ноги поднимаются без подкрутки таза — повтор не засчитывается</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов с согнутыми коленями → <b>прямые ноги</b> → пауза 2 сек наверху → утяжелители на лодыжках</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов с согнутыми коленями → <b>прямые ноги</b> → пауза 2 сек наверху → утяжелители на лодыжках</span></div></div>
       </div></div>
     </div>
 
@@ -820,8 +925,113 @@ body{font-family:var(--fb)}
   </div>
 </div>
 
+<div class="daypanel" id="dp-wed-h" data-day="wed" data-mode="home" style="--c:var(--wed)">
+  <div class="hero"><div class="hs-d">Среда</div><div class="hs-m"><div class="hs-f">Спина · Бицепс · Задняя дельта · Пресс</div><div class="hs-chips"><div class="hchip">5 упр.</div><div class="hchip">17 подх.</div><div class="hchip">~45 мин</div><div class="hchip hchip-home">🏠 дом</div></div></div></div>
+  <div class="wu" id="wu-wed-h">
+    <div class="wu-hd" onclick="toggleWu('wu-wed-h')">
+      <div class="wu-ico">🔥</div>
+      <div class="wu-info"><div class="wu-tit">Разминка</div><div class="wu-sub">6 мин · нужен турник</div></div>
+      <div class="wu-arr">▾</div>
+    </div>
+    <div class="wu-body"><div class="wu-inner">
+      <div class="wustep" data-k="wed-h-1" onclick="tickWu(this)"><div class="wun">1</div><div class="wut"><b>Пульс вверх, 2 мин</b> — быстрый шаг на месте или прыжки «звёздочка». Цель: стало тепло, дыхание чуть чаще</div></div><div class="wustep" data-k="wed-h-2" onclick="tickWu(this)"><div class="wun">2</div><div class="wut"><b>Круги руками</b> — по 10 вперёд и назад, каждый круг больше предыдущего</div></div><div class="wustep" data-k="wed-h-3" onclick="tickWu(this)"><div class="wun">3</div><div class="wut"><b>Вис на турнике</b> — 2 × 20–30 сек, плечи расслаблены. Греет хват и вытягивает спину</div></div><div class="wustep" data-k="wed-h-4" onclick="tickWu(this)"><div class="wun">4</div><div class="wut"><b>Лопатки в висе</b> — 2 × 8: руки не сгибаешь, просто опусти плечи вниз и подтянись на пару сантиметров</div></div><div class="wustep" data-k="wed-h-5" onclick="tickWu(this)"><div class="wun">5</div><div class="wut"><b>«Крылья»</b> — стоя, руки перед собой, разведи в стороны и сведи лопатки. 12 раз. Будит заднюю дельту и середину спины</div></div>
+      <div class="wunote"><b>Перед подтягиваниями:</b> один лёгкий подход на 3–4 повтора. <b>Перед тягой гантелей:</b> один подход на 8 медленных повторов с теми же гантелями</div>
+    </div></div>
+  </div>
+  <div class="homenote"><b>Груз:</b> рюкзак с бутылками воды (1 л = 1 кг). Гантели по 15 кг не прибавишь, поэтому всё делай медленно: 3 сек вниз и пауза 1–2 сек в верхней точке заменяют вес.</div>
+  <div class="finbanner" id="fin-wed-h"><div class="fbt">💪 Среда закрыта!</div><div class="fbs">Спина и бицепс получили всё что нужно</div></div>
+  <div class="exlist" id="list-wed-h">
+<div class="excard" data-sets="4" data-rest="150" data-day="wed-h" data-name="Подтягивания широким" data-id="h-wed-pullup" data-wl="Рюкзак, кг" data-top="10" data-step="2.5" data-range="6-10" data-bw="1">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">01</div><div class="exmain"><div class="extit">Подтягивания широким</div><div class="exmus">Широчайшие + Бицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">6→10</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:30</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl" style="color:var(--wed)">Техника</div><ul class="steps">
+          <li><span class="sd">1</span><span class="lt">Хват шире плеч, ладони от себя. <b>Полный разгиб</b> рук внизу — обязательно</span></li>
+          <li><span class="sd">2</span><span class="lt">Думай: «привожу локти к карманам». Тяни <b>грудь к перекладине</b>, слегка прогибаясь</span></li>
+          <li><span class="sd">3</span><span class="lt">Пауза <b>1 сек</b> вверху, сожми лопатки. Опускайся <b>3 сек</b> до полного разгиба</span></li>
+        </ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
+          <li><span class="tb">✓</span><span class="lt">Подъём делай быстро, опускание — 3 сек. Так развиваются и сила, и скорость тяги, отдельные взрывные подходы не нужны</span></li>
+          <li><span class="tb">✓</span><span class="lt">Когда пойдут 12 чистых повторов и грудь будет стабильно касаться перекладины — напиши мне, добавим выход силой</span></li>
+        </ul></div>
+        <div class="blk"><div class="blbl" style="color:var(--wed)">Ошибки</div><ul class="errs">
+          <li><span class="eb">!</span><span class="lt">Подбородок тянется к турнику — работает шея, не спина</span></li>
+          <li><span class="eb">!</span><span class="lt">Срезание амплитуды внизу — нет роста широчайших</span></li>
+        </ul></div>
+        <div class="blk"><div class="blbl" style="color:var(--wed)">Прогрессия</div><div class="pp"><span class="lt">10 повторов во всех подходах → <b>рюкзак с грузом</b> (+2.5 кг за шаг) или пауза 3 сек вверху</span></div></div>
+      </div></div>
+    </div>
+
+<div class="excard" data-sets="4" data-rest="105" data-day="wed-h" data-name="Тяга двух гантелей в наклоне" data-id="h-wed-row" data-top="15" data-step="0" data-range="10-15" data-wl="Одна гантель, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">02</div><div class="exmain"><div class="extit">Тяга двух гантелей в наклоне</div><div class="exmus">Широчайшие + Середина спины + Бицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:45</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Ноги на ширине плеч, колени чуть согнуты. Наклонись вперёд до ~45° с ровной спиной (таз назад), гантели свисают под плечами, ладони смотрят друг на друга</span></li><li><span class="sd">2</span><span class="lt">Тяни локти назад и вверх к нижним рёбрам, лопатки сводятся. Пауза <b>1–2 сек</b>, гантели у корпуса</span></li><li><span class="sd">3</span><span class="lt">Опускай <b>3 сек</b> до полного разгиба рук — широчайшие должны растягиваться</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Заменяет тягу в тренажёре. Гантели лёгкие, поэтому весь подход делай медленно: пауза вверху и 3 сек вниз</span></li><li><span class="tb">✓</span><span class="lt">Думай: «локти в задние карманы», а не «руки к себе»</span></li><li><span class="tb">✓</span><span class="lt">Угол наклона держи весь подход, корпус не поднимай</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Круглая спина — снизь темп и поднимись выше. Ровная спина важнее числа повторов</span></li><li><span class="eb">!</span><span class="lt">Рывки корпусом — работает поясница вместо широчайших</span></li><li><span class="eb">!</span><span class="lt">Тянешь руками вместо локтей — бицепс перехватывает нагрузку</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>пауза 2 сек вверху</b> и опускание 4 сек (гантели фиксированные)</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="3" data-rest="60" data-day="wed-h" data-name="Задняя дельта с гантелями" data-id="h-wed-reardelt" data-top="15" data-step="0" data-range="10-15" data-wl="Одна гантель, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">03</div><div class="exmain"><div class="extit">Разведения гантелей в наклоне</div><div class="exmus">Задняя дельта</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Наклонись вперёд почти параллельно полу, спина ровная, колени чуть согнуты. Гантели под плечами, локти согнуты ~90°</span></li><li><span class="sd">2</span><span class="lt">Разводи локти в стороны до уровня спины, сводя лопатки. Пауза <b>1 сек</b></span></li><li><span class="sd">3</span><span class="lt">Опускай <b>3 сек</b>, не позволяя гантелям раскачиваться</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Согнутые локти нужны, чтобы 15 кг не были слишком тяжёлыми для маленькой мышцы</span></li><li><span class="tb">✓</span><span class="lt">Нужна для баланса плеч: в понедельник у тебя много жимов</span></li><li><span class="tb">✓</span><span class="lt">Не держит спина — сядь на край стула и наклонись грудью к коленям</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Гантели поднимаются рывком корпуса — задняя дельта почти не работает</span></li><li><span class="eb">!</span><span class="lt">Локти идут к бёдрам — получается тяга, а не разведение</span></li><li><span class="eb">!</span><span class="lt">Плечи вверх к ушам — держи их опущенными</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>пауза 2 сек вверху</b> и опускание 4 сек</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="3" data-rest="75" data-day="wed-h" data-name="Сгибания рук с гантелями" data-id="h-wed-curl" data-top="12" data-step="0" data-range="8-12" data-wl="Одна гантель, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">04</div><div class="exmain"><div class="extit">Сгибания рук с гантелями</div><div class="exmus">Бицепс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→12</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:15</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Встань, ноги на ширине плеч, гантели по бокам ладонями вперёд. Локти прижаты к корпусу и остаются на месте весь подход. Обе руки работают одновременно</span></li><li><span class="sd">2</span><span class="lt">Сгибай руки до верхней точки, поворачивая кисти ладонями к плечам. Пауза <b>1 сек</b>, бицепс сжат</span></li><li><span class="sd">3</span><span class="lt">Опускай <b>3–4 сек</b> до полного разгиба</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Медленное опускание делает 15 кг тяжёлыми: при фиксированных гантелях в этом весь смысл</span></li><li><span class="tb">✓</span><span class="lt">Корпус неподвижен: раскачка — это читинг</span></li><li><span class="tb">✓</span><span class="lt">Бицепс уже работает в подтягиваниях и тяге, 3 подхода хватает</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Локти уезжают вперёд — включается передняя дельта</span></li><li><span class="eb">!</span><span class="lt">Раскачка спиной — бицепс отдыхает</span></li><li><span class="eb">!</span><span class="lt">Неполный разгиб внизу — меньше растяжения</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">12 повторов во всех подходах → <b>опускание 5 сек</b> и пауза 1 сек в нижней точке</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="3" data-rest="60" data-day="wed-h" data-name="Подъём ног в упоре на локтях" data-id="h-wed-legraise" data-top="15" data-step="0" data-range="10-15" data-bw="1">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">05</div><div class="exmain"><div class="extit">Подъём ног в упоре на локтях</div><div class="exmus">Нижний пресс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps">
+          <li><span class="sd">1</span><span class="lt">Встань в «римский стул» (тренажёр с упорами под локти): предплечья на подушках, кисти держат ручки, спина плотно прижата к спинке, плечи опущены вниз</span></li>
+          <li><span class="sd">2</span><span class="lt">Подними колени выше уровня таза и в верхней точке <b>подкрути таз</b>: поясница округляется и отходит от спинки — это и есть работа пресса</span></li>
+          <li><span class="sd">3</span><span class="lt">Задержись <b>1 сек</b>, опускай <b>3 сек</b> без маятника. Каждый повтор начинай из полной остановки</span></li>
+        </ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
+          <li><span class="tb">✓</span><span class="lt">Начни с согнутыми коленями. Когда 15 чистых повторов во всех подходах — выпрями ноги: рычаг длиннее, нагрузка выше</span></li>
+          <li><span class="tb">✓</span><span class="lt">Хват и раскачка здесь не мешают, поэтому пресс устаёт раньше предплечий — это и нужно</span></li>
+          <li><span class="tb">✓</span><span class="lt">Нет подкрутки таза — работают сгибатели бедра, а не пресс</span></li>
+          <li><span class="tb">✓</span><span class="lt">Если римский стул занят — подъёмы ног в висе на турнике с согнутыми коленями</span></li>
+        </ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
+          <li><span class="eb">!</span><span class="lt">Раскачка корпусом — инерция делает работу за пресс</span></li>
+          <li><span class="eb">!</span><span class="lt">Плечи уходят к ушам, локти съезжают с подушек — держи плечи вниз</span></li>
+          <li><span class="eb">!</span><span class="lt">Ноги поднимаются без подкрутки таза — повтор не засчитывается</span></li>
+        </ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов с согнутыми коленями → <b>прямые ноги</b> → пауза 2 сек наверху → утяжелители на лодыжках</span></div></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+
 <!-- ══════════════ ПЯТНИЦА ══════════════ -->
-<div class="daypanel" id="dp-fri" style="--c:var(--fri)">
+<div class="daypanel" id="dp-fri" data-day="fri" data-mode="gym" style="--c:var(--fri)">
   <div class="hero">
     <div class="hs-d">Пятница</div>
     <div class="hs-m">
@@ -867,7 +1077,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Пятки отрываются — сместись весом на середину стопы</span></li>
           <li><span class="eb">!</span><span class="lt">Полуприсед — ягодицы и квадрицепс почти не работают</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">12 повторов во всех подходах → <b>+5 кг</b>. Ноги прогрессируют быстрее верха</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">12 повторов во всех подходах → <b>+5 кг</b>. Ноги прогрессируют быстрее верха</span></div></div>
       </div></div>
     </div>
 
@@ -886,7 +1096,7 @@ body{font-family:var(--fb)}
           <li><span class="tb">✓</span><span class="lt">Первый раз: пустой гриф 2×10, потом добавляй по 5 кг. Вес бери с запасом 2–3 повтора: сохранить спину важнее цифры</span></li>
           <li><span class="tb">✓</span><span class="lt">Идёт после приседа, когда поясница уже поработала. Техника ломается — снижай вес, а не геройствуй</span></li>
           <li><span class="tb">✓</span><span class="lt">Гриф всё время касается ног: чем он ближе, тем меньше нагрузка на поясницу</span></li>
-          <li><span class="tb">✓</span><span class="lt">Заменяет выпады: ягодицы и задняя поверхность бедра получают нагрузку без лишних повторений</span></li>
+          
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
           <li><span class="eb">!</span><span class="lt">Округление поясницы — главная причина травм спины. Остановись на глубине, где спина ещё держится</span></li>
@@ -894,7 +1104,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Колени сильно сгибаются — получается присед, и бёдра почти не работают</span></li>
           <li><span class="eb">!</span><span class="lt">Прогиб в пояснице вверху — выпрямляйся плавно, без «мостика»</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">10 повторов во всех подходах → <b>+5 кг</b>. Технику не меняй, добавляй только вес</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">10 повторов во всех подходах → <b>+5 кг</b>. Технику не меняй, добавляй только вес</span></div></div>
       </div></div>
     </div>
 
@@ -918,7 +1128,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Рывок и бросок вниз — теряется нагрузка</span></li>
           <li><span class="eb">!</span><span class="lt">Слишком тяжёлый вес — работает поясница вместо бедра</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+2.5–5 кг</b> (следующая пластина)</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>+2.5–5 кг</b> (следующая пластина)</span></div></div>
       </div></div>
     </div>
 
@@ -928,13 +1138,13 @@ body{font-family:var(--fb)}
       <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
       <div class="exbody"><div class="exinn">
         <div class="blk"><div class="blbl">Техника</div><ul class="steps">
-          <li><span class="sd">1</span><span class="lt">Встань носками на край платформы: в тренажёре для икр стоя, либо в смите (гриф на трапециях), либо на блин с гантелями в руках. Пятки свободно свисают, колени прямые, но не «заперты»</span></li>
+          <li><span class="sd">1</span><span class="lt">Встань носками на край платформы: в тренажёре для икр стоя, либо на блин или ступеньку с гантелями в руках. Пятки свободно свисают, колени прямые, но не «заперты»</span></li>
           <li><span class="sd">2</span><span class="lt">Опусти пятки максимально вниз — полная растяжка икр, пауза <b>1 сек</b></span></li>
           <li><span class="sd">3</span><span class="lt">Поднимись на носки <b>максимально высоко</b>, задержись <b>1–2 сек</b> вверху и опускай <b>3 сек</b></span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips">
-          <li><span class="tb">✓</span><span class="lt">Стоя работает икроножная — это верхняя, заметная часть икры. Сидя её почти нет, поэтому оба варианта нужны</span></li>
-          <li><span class="tb">✓</span><span class="lt">Здесь вес тяжелее, чем сидя: икроножная лучше растёт на 10–15 повторах</span></li>
+          <li><span class="tb">✓</span><span class="lt">Стоя работает икроножная — верхняя, заметная часть икры, и камбаловидная под ней тоже включается. Отдельного сидячего упражнения в плане нет: на твоём объёме оно почти ничего не добавит</span></li>
+          <li><span class="tb">✓</span><span class="lt">Вес тяжёлый, повторов 10–15: икроножная лучше всего растёт именно в таком диапазоне</span></li>
           <li><span class="tb">✓</span><span class="lt">Колени держи прямыми весь подход — согнёшь, и нагрузка уйдёт с икроножной</span></li>
         </ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs">
@@ -943,7 +1153,7 @@ body{font-family:var(--fb)}
           <li><span class="eb">!</span><span class="lt">Неполная амплитуда — икры не растут от частичных движений</span></li>
           <li><span class="eb">!</span><span class="lt">Делаешь быстро — пропадает негативная фаза</span></li>
         </ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+5 кг</b>. Потом можно перейти на одну ногу</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>+5 кг</b>. Потом: пауза 2 сек внизу и вверху</span></div></div>
       </div></div>
     </div>
 
@@ -957,19 +1167,97 @@ body{font-family:var(--fb)}
         <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Блок вверху, на нём канатная рукоять. Встань на колени лицом к блоку, возьми канат двумя руками у лба. Таз над коленями — он <b>не двигается</b> весь подход</span></li><li><span class="sd">2</span><span class="lt">Скручивай корпус вниз: тяни рёбра к тазу, локти идут к коленям, спина округляется — это и есть работа пресса. Выдох внизу, пауза <b>1 сек</b></span></li><li><span class="sd">3</span><span class="lt">Возвращайся <b>3 сек</b>, не разгибаясь полностью — пресс остаётся напряжённым</span></li></ul></div>
         <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">В отличие от скамьи, вес здесь растёт пластинами — прогрессировать можно сколько угодно</span></li><li><span class="tb">✓</span><span class="lt">Руки только держат канат у головы, вниз тянет корпус</span></li><li><span class="tb">✓</span><span class="lt">Начни с лёгкого веса и поймай движение, потом добавляй</span></li></ul></div>
         <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Садишься на пятки или тянешь корпус бёдрами — работают сгибатели бедра, а не пресс</span></li><li><span class="eb">!</span><span class="lt">Тянешь канат руками — работают руки и спина</span></li><li><span class="eb">!</span><span class="lt">Слишком тяжёлый вес — ломается поясница</span></li></ul></div>
-        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</div></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>+1 пластина</b> на стеке</span></div></div>
       </div></div>
     </div>
 
   </div>
 
-  <div class="resetw">
-    <button class="resetbtn" onclick="showConf()">🔄 Следующая неделя</button>
-    <div class="resetnote">Сбрасывает подходы. Веса и повторы остаются в истории</div>
-    <button class="resetbtn exbtn" onclick="exportLog()">📋 Скопировать итоги</button>
-    <div class="resetnote">Раз в 4–6 недель отправь итоги Claude — он подправит план</div>
-  </div>
+  
 
+</div>
+
+<div class="daypanel" id="dp-fri-h" data-day="fri" data-mode="home" style="--c:var(--fri)">
+  <div class="hero"><div class="hs-d">Пятница</div><div class="hs-m"><div class="hs-f">Ноги · Икры · Пресс</div><div class="hs-chips"><div class="hchip">5 упр.</div><div class="hchip">17 подх.</div><div class="hchip">~45 мин</div><div class="hchip hchip-home">🏠 дом</div></div></div></div>
+  <div class="wu" id="wu-fri-h">
+    <div class="wu-hd" onclick="toggleWu('wu-fri-h')">
+      <div class="wu-ico">🔥</div>
+      <div class="wu-info"><div class="wu-tit">Разминка</div><div class="wu-sub">6 мин · без оборудования</div></div>
+      <div class="wu-arr">▾</div>
+    </div>
+    <div class="wu-body"><div class="wu-inner">
+      <div class="wustep" data-k="fri-h-1" onclick="tickWu(this)"><div class="wun">1</div><div class="wut"><b>Пульс вверх, 2 мин</b> — быстрый шаг на месте или прыжки «звёздочка». Цель: стало тепло, дыхание чуть чаще</div></div><div class="wustep" data-k="fri-h-2" onclick="tickWu(this)"><div class="wun">2</div><div class="wut"><b>Приседания с собственным весом</b> — 2 × 12, пауза 2 сек внизу, колени по линии носков</div></div><div class="wustep" data-k="fri-h-3" onclick="tickWu(this)"><div class="wun">3</div><div class="wut"><b>Ягодичный мост</b> — 15 раз, пауза 1 сек вверху. Включает ягодицы</div></div><div class="wustep" data-k="fri-h-4" onclick="tickWu(this)"><div class="wun">4</div><div class="wut"><b>Наклон с прямой спиной</b> — 10 раз, колени чуть согнуты, таз назад, как в румынской тяге без веса</div></div><div class="wustep" data-k="fri-h-5" onclick="tickWu(this)"><div class="wun">5</div><div class="wut"><b>Подъёмы на носки</b> — 15 раз. Икры и голеностоп перед приседом</div></div>
+      <div class="wunote"><b>Перед приседом:</b> один подход на 8 повторов с гантелями, без рюкзака. Он в план не считается</div>
+    </div></div>
+  </div>
+  <div class="homenote"><b>Груз:</b> рюкзак с бутылками воды (1 л = 1 кг). Ноги самое слабое место дома: работай близко к отказу, а медленный негатив делает небольшой вес тяжелее.</div>
+  <div class="finbanner" id="fin-fri-h"><div class="fbt">🏆 Пятница закрыта!</div><div class="fbs">Ноги сделаны. Отдыхай — заслужил</div></div>
+  <div class="exlist" id="list-fri-h">
+<div class="excard" data-sets="4" data-rest="150" data-day="fri-h" data-name="Приседания с утяжелением" data-id="h-fri-squat" data-top="15" data-step="2.5" data-range="10-15" data-wl="Общий груз, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">01</div><div class="exmain"><div class="extit">Приседания с гантелями и рюкзаком</div><div class="exmus">Квадрицепс + Ягодицы</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">10→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:30</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Гантели у плеч (ладони друг к другу, локти вперёд), рюкзак с грузом на спине, лямки затянуты. Ноги на ширине плеч, носки чуть наружу. Под пятки можно подложить книги 2–3 см</span></li><li><span class="sd">2</span><span class="lt">Опускайся <b>4 сек</b>: колени идут по линии носков, спина ровная, таз опускается ниже колен. Пауза <b>1–2 сек</b> внизу, без отскока</span></li><li><span class="sd">3</span><span class="lt">Вставай уверенно за 1 сек, давя всей стопой. Вверху колени не блокируй</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Вес небольшой, поэтому темп и пауза делают его тяжёлым: именно они заменяют килограммы</span></li><li><span class="tb">✓</span><span class="lt">Квадрицепс дома самая слабая группа: работай близко к отказу, 1–2 повтора оставляй в запасе</span></li><li><span class="tb">✓</span><span class="lt">Груз в рюкзак: бутылки воды (1 л = 1 кг) или книги, плотно, ближе к спине</span></li><li><span class="tb">✓</span><span class="lt">Неудобно держать две гантели — одна гантель двумя руками у груди (гоблет) плюс рюкзак</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Пятки отрываются от пола — подложи книги или меньше уводи колени вперёд</span></li><li><span class="eb">!</span><span class="lt">Колени заваливаются внутрь — разводи их по линии носков</span></li><li><span class="eb">!</span><span class="lt">Отскок снизу — пауза убирает инерцию</span></li><li><span class="eb">!</span><span class="lt">Круглая спина внизу — глубина слишком большая, остановись выше</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>+2.5–5 кг</b> в рюкзак; дальше некуда — опускание 5 сек и пауза 3 сек</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="3" data-rest="120" data-day="fri-h" data-name="Румынская тяга с гантелями" data-id="h-fri-rdl" data-top="12" data-step="0" data-range="8-12" data-wl="Одна гантель, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">02</div><div class="exmain"><div class="extit">Румынская тяга с гантелями</div><div class="exmus">Задняя поверхность бедра + Ягодицы</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→12</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">2:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Ноги на ширине таза, колени чуть согнуты, гантели перед бёдрами. Спина ровная, лопатки сведены</span></li><li><span class="sd">2</span><span class="lt">Отводи таз назад, гантели скользят вдоль бёдер и голеней. Опускайся <b>3–4 сек</b> до сильного растяжения задней поверхности, обычно до середины голени</span></li><li><span class="sd">3</span><span class="lt">Вставай, толкая таз вперёд и сжимая ягодицы. Вверху стоишь ровно, без прогиба в пояснице</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Колени не меняют угол во время движения: это не присед</span></li><li><span class="tb">✓</span><span class="lt">Гантели идут вдоль ног, не уходят вперёд</span></li><li><span class="tb">✓</span><span class="lt">Нескользящая обувь или босиком, не носки</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Круглая спина — остановись выше. Ровная спина важнее глубины</span></li><li><span class="eb">!</span><span class="lt">Колени сгибаются глубже — получается приседание, а не тяга</span></li><li><span class="eb">!</span><span class="lt">Прогиб в пояснице вверху — сжимай ягодицы, а не отклоняйся назад</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">12 повторов во всех подходах → <b>опускание 5 сек</b> и пауза 2 сек внизу (гантели фиксированные)</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="3" data-rest="75" data-day="fri-h" data-name="Скольжения пятками лёжа" data-id="h-fri-slide" data-top="15" data-step="0" data-range="8-15" data-bw="1" data-wl="Доп. вес, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">03</div><div class="exmain"><div class="extit">Сгибание ног: скольжение пятками лёжа</div><div class="exmus">Задняя поверхность бедра + Ягодицы</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">8→15</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:15</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Лёжа на спине, пятки на полотенце (или в носках) на гладком полу, колени согнуты. Подними таз в ягодичный мост и держи его высоко весь подход</span></li><li><span class="sd">2</span><span class="lt">Медленно за <b>3–4 сек</b> выезжай пятками вперёд, пока ноги почти не выпрямятся, таз не опускай</span></li><li><span class="sd">3</span><span class="lt">Подтяни пятки обратно к ягодицам за 1–2 сек. Бёдра и таз неподвижны, работает задняя поверхность</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Замена сгибанию ног лёжа: те же мышцы, та же работа на колене</span></li><li><span class="tb">✓</span><span class="lt">Пол не скользит — ягодичный мост с двумя гантелями на бёдрах, 3×12–15</span></li><li><span class="tb">✓</span><span class="lt">Чем длиннее выезд, тем тяжелее: найди амплитуду, где контролируешь движение</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Таз проваливается вниз — нагрузка пропадает</span></li><li><span class="eb">!</span><span class="lt">Пятки едут рывком — теряется контроль</span></li><li><span class="eb">!</span><span class="lt">Поясница прогибается — пресс и ягодицы не держат таз</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">15 повторов во всех подходах → <b>выезд 5 сек</b>, затем пауза 2 сек в нижней точке</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="4" data-rest="60" data-day="fri-h" data-name="Подъём на носки на ступеньке" data-id="h-fri-calf" data-top="20" data-step="2.5" data-range="12-20" data-wl="Общий груз, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">04</div><div class="exmain"><div class="extit">Подъёмы на носки на ступеньке</div><div class="exmus">Икры</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">4</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">12→20</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:00</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Встань на край ступеньки или толстой книги, пятки свисают. Гантели в руках по бокам, а при необходимости ещё и рюкзак на спину. Придерживайся пальцами за стену для равновесия</span></li><li><span class="sd">2</span><span class="lt">Опусти пятки как можно ниже: полная растяжка икр, пауза <b>1 сек</b> внизу</span></li><li><span class="sd">3</span><span class="lt">Поднимись на носки максимально высоко, пауза <b>1–2 сек</b>. Опускай <b>3 сек</b></span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Икры любят объём и полную амплитуду: частичные повторы почти бесполезны</span></li><li><span class="tb">✓</span><span class="lt">Колени держи прямыми весь подход</span></li><li><span class="tb">✓</span><span class="lt">Это замена подъёму на носки стоя в тренажёре</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Пружинишь внизу — вместо растяжки используешь отскок</span></li><li><span class="eb">!</span><span class="lt">Неполная амплитуда — икры не растут от частичных движений</span></li><li><span class="eb">!</span><span class="lt">Делаешь быстро — пропадает негативная фаза</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">20 повторов во всех подходах → <b>+2.5–5 кг</b> в рюкзак или пауза 3 сек вверху</span></div></div>
+      </div></div>
+    </div>
+
+
+<div class="excard" data-sets="3" data-rest="75" data-day="fri-h" data-name="Колесо для пресса" data-id="h-fri-wheel" data-top="12" data-step="0" data-range="6-12" data-bw="1" data-wl="Доп. вес, кг">
+      <div class="exhd" onclick="toggleCard(this)"><div class="exnum">05</div><div class="exmain"><div class="extit">Колесо для пресса с колен</div><div class="exmus">Пресс</div></div><div class="exbadge">✓ ГОТОВО</div><div class="exarr">▾</div></div>
+      <div class="exstats"><div class="exstat"><div class="sv">3</div><div class="sk">Подходы</div></div><div class="exstat"><div class="sv">6→12</div><div class="sk">Повторы</div></div><div class="exstat"><div class="sv">1:15</div><div class="sk">Отдых</div></div></div>
+      <div class="stw"><div class="sthint">Впиши повторы под кружком и нажми на подход — таймер запустится сам</div><div class="stdots"></div></div>
+      <div class="exbody"><div class="exinn">
+        <div class="blk"><div class="blbl">Техника</div><ul class="steps"><li><span class="sd">1</span><span class="lt">Встань на колени на коврик, возьми колесо двумя руками под плечами. Подкрути таз: спина слегка округлена, пресс напряжён</span></li><li><span class="sd">2</span><span class="lt">Медленно за <b>3 сек</b> катись вперёд прямыми руками, сохраняя округлую спину, пока можешь держать пресс без провисания поясницы. Пауза <b>1 сек</b></span></li><li><span class="sd">3</span><span class="lt">Верни колесо к коленям за 2 сек, подтягивая корпус прессом, а не бёдрами</span></li></ul></div>
+        <div class="blk"><div class="blbl">Нюансы</div><ul class="tips"><li><span class="tb">✓</span><span class="lt">Начни с короткой амплитуды и увеличивай её понемногу</span></li><li><span class="tb">✓</span><span class="lt">Замена скручиваниям на кроссовере: тянет пресс сильнее, особенно в растяжении</span></li><li><span class="tb">✓</span><span class="lt">Упрись колесом в стену и откатывайся назад, если страшно упасть вперёд</span></li></ul></div>
+        <div class="blk"><div class="blbl">Ошибки</div><ul class="errs"><li><span class="eb">!</span><span class="lt">Провисает поясница — сократи амплитуду, иначе перегруз спины</span></li><li><span class="eb">!</span><span class="lt">Таз уезжает назад к пяткам — пресс не работает</span></li><li><span class="eb">!</span><span class="lt">Руки сгибаются в локтях — они должны оставаться прямыми</span></li></ul></div>
+        <div class="blk"><div class="blbl">Прогрессия</div><div class="pp"><span class="lt">12 повторов во всех подходах → <b>дальше амплитуда</b>, затем пауза 2 сек в самой дальней точке</span></div></div>
+      </div></div>
+    </div>
+
+  </div>
 </div>
 
 
@@ -977,6 +1265,13 @@ body{font-family:var(--fb)}
 
 
 
+
+<div class="resetw">
+    <button class="resetbtn" onclick="showConf()">🔄 Следующая неделя</button>
+    <div class="resetnote">Сбрасывает подходы. Веса и повторы остаются в истории</div>
+    <button class="resetbtn exbtn" onclick="exportLog()">📋 Скопировать итоги</button>
+    <div class="resetnote">Раз в 4–6 недель отправь итоги Claude — он подправит план</div>
+  </div>
 <div class="infsec">
   <div class="sect">Время <em>отдыха</em></div>
   <div class="rg">
@@ -1036,7 +1331,8 @@ function switchDay(day, btn) {
   const rawCol = colMap[day]||'var(--mon)';
   document.documentElement.style.setProperty('--dayc', rawCol);
   document.querySelectorAll('.daypanel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('dp-'+day).classList.add('active');
+  ACTIVE_DAY=day;
+  document.getElementById(panelId(day)).classList.add('active');
   document.querySelectorAll('.dtab').forEach(t=>t.classList.remove('active'));
   btn.classList.add('active');
   const cols={mon:'var(--mon)',wed:'var(--wed)',fri:'var(--fri)'};
@@ -1149,7 +1445,7 @@ function markCardDone(card) {
 function showWorkoutDone(panel) {
   releaseWake();
   closeTimer();
-  const day  = panel.id.replace('dp-','');
+  const day  = panel.dataset.day || panel.id.replace('dp-','');
   const msgs = {
     mon:'Грудь, плечи и трицепс поработали на совесть. Заслуженный отдых',
     wed:'Спина и бицепс получили всё что нужно. Хорошая работа',
@@ -1330,7 +1626,8 @@ function doReset(){
   clearWu();
   updateProgress();
   document.querySelectorAll('.daypanel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('dp-mon').classList.add('active');
+  ACTIVE_DAY='mon';
+  document.getElementById(panelId('mon')).classList.add('active');
   document.querySelectorAll('.dtab').forEach(t=>t.classList.remove('active'));
   document.querySelector('.dtab').classList.add('active');
   dayColor='var(--mon)';
@@ -1354,7 +1651,7 @@ function saveState(){
         r:[...c.querySelectorAll('.rin')].map(i=>i.value)
       };
     });
-    ['mon','wed','fri'].forEach(d=>{
+    ['mon','wed','fri','mon-h','wed-h','fri-h'].forEach(d=>{
       const el=document.getElementById('fin-'+d);
       if(el) s['f'+d]=el.classList.contains('show');
     });
@@ -1372,7 +1669,7 @@ function loadState(){
     c.querySelectorAll('.rin').forEach((i,j)=>{ if(sv.r&&sv.r[j]) i.value=sv.r[j]; });
     if(sv.done){ c.classList.add('done'); c.classList.remove('open'); }
   });
-  ['mon','wed','fri'].forEach(d=>{
+  ['mon','wed','fri','mon-h','wed-h','fri-h'].forEach(d=>{
     const el=document.getElementById('fin-'+d);
     if(el&&s['f'+d]) el.classList.add('show');
   });
@@ -1561,16 +1858,18 @@ function cloudPull(){
 function buildExport(){
   const d=new Date();
   const out=['Итоги тренировок на '+String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()];
-  const names={mon:'Пн · Толчок', wed:'Ср · Тяга', fri:'Пт · Ноги'};
+  const names={mon:'Понедельник', wed:'Среда', fri:'Пятница'};
   let any=false;
-  ['mon','wed','fri'].forEach(day=>{
-    const lines=[];
-    document.querySelectorAll('#dp-'+day+' .excard[data-id]').forEach(c=>{
-      const hh=(HIST[c.dataset.id]||[]).slice(-5); if(!hh.length) return;
-      any=true;
-      lines.push(c.dataset.name+' ('+c.dataset.sets+'×'+c.dataset.range+'): '+hh.map(e=>fmtD(e.d)+' '+(e.w?fmt(e.w)+'кг':'без веса')+' '+e.r.map(x=>x==null?'-':x).join('/')).join(' | '));
+  [['Зал',''],['Дом','-h']].forEach(([mname,suf])=>{
+    ['mon','wed','fri'].forEach(day=>{
+      const lines=[];
+      document.querySelectorAll('#dp-'+day+suf+' .excard[data-id]').forEach(c=>{
+        const hh=(HIST[c.dataset.id]||[]).slice(-5); if(!hh.length) return;
+        any=true;
+        lines.push(c.dataset.name+' ('+c.dataset.sets+'×'+c.dataset.range+'): '+hh.map(e=>fmtD(e.d)+' '+(e.w?fmt(e.w)+'кг':'без веса')+' '+e.r.map(x=>x==null?'-':x).join('/')).join(' | '));
+      });
+      if(lines.length){ out.push('', mname+' · '+names[day]); lines.forEach(l=>out.push(l)); }
     });
-    if(lines.length){ out.push('', names[day]); lines.forEach(l=>out.push(l)); }
   });
   if(!any) out.push('', 'История пока пустая');
   out.push('', 'Мой вес: __ кг. Сон, питание, что болит: __');
@@ -1594,6 +1893,26 @@ function exportLog(){
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, legacy); else legacy();
 }
 
+
+// ─── режим: зал / дом ───
+let MODE = 'home';
+try{ const _m = localStorage.getItem('workout_mode'); if(_m==='gym' || _m==='home') MODE=_m; }catch(e){}
+let ACTIVE_DAY = 'mon';
+function panelId(day){ return 'dp-'+day+(MODE==='home'?'-h':''); }
+function applyMode(){
+  document.documentElement.setAttribute('data-mode', MODE);
+  document.querySelectorAll('.mb').forEach(b=>b.classList.toggle('on', b.dataset.m===MODE));
+  document.querySelectorAll('.daypanel').forEach(p=>p.classList.remove('active'));
+  const p=document.getElementById(panelId(ACTIVE_DAY)); if(p) p.classList.add('active');
+  updateProgress();
+}
+function setMode(m){
+  if(m===MODE) return;
+  MODE=m; try{ localStorage.setItem('workout_mode', m); }catch(e){}
+  haptic('light'); closeTimer(); applyMode();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 // ─── INIT ───
 loadHist();
 loadNotes();
@@ -1601,11 +1920,12 @@ buildTrackers();
 loadState();
 initLogs();
 loadWu();
+applyMode();
 updateProgress();
 cloudPull();
 (function openFirstUnfinishedDay(){
   for (const d of ['mon','wed','fri']) {
-    const dots=document.querySelectorAll('#dp-'+d+' .stdot');
+    const dots=document.querySelectorAll('#'+panelId(d)+' .stdot');
     const left=[...dots].some(x=>!x.classList.contains('ok'));
     if (left) {
       if (d!=='mon') document.querySelector(".dtab[onclick*=\"'"+d+"'\"]")?.click();
